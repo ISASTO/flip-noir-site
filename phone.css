@@ -1,0 +1,58 @@
+/* The phone, from the computer program's style.css. */
+.phone-fit { overflow: hidden; }
+/* Where the phone reaches past the window it fades out instead of ending in a hard line. */
+.phone-fit.more-above { mask-image: linear-gradient(transparent, #000 12px); }
+.phone-fit.more-below { mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.phone-fit.more-above.more-below { mask-image: linear-gradient(transparent, #000 12px, #000 calc(100% - 28px), transparent); }
+.phone { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; }
+.phone.placed { visibility: visible; }
+.phone.glide { transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.face { position: absolute; }
+.face-closed, .phone.closed .face-open { visibility: hidden; }
+.phone.closed .face-closed { visibility: visible; }
+/* The phone on its way between open and closed. */
+.hinge { position: absolute; inset: 0; visibility: hidden; }
+.hinge > canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.hinge > canvas:first-child { width: 100%; height: 100%; }
+.hinge > canvas:nth-child(2) { width: 240px; height: 320px; }
+.hinge > canvas:nth-child(3) { width: 128px; height: 128px; }
+.hinge > [hidden] { display: none; }
+.folding .hinge { visibility: visible; }
+.folding .phone, .folding .phone * { visibility: hidden; }
+.shell, .screen { position: absolute; display: block; }
+.shell { user-select: none; }
+/* The recorded pictures: one picture dot for one dot of the phone. */
+.sharp .screen { image-rendering: pixelated; }
+.key { position: absolute; }
+.key-light {
+  position: absolute; inset: 0; background-image: url("phone-lit.webp"); background-repeat: no-repeat; opacity: 0;
+  transition: opacity var(--quick);
+  mask-image: linear-gradient(90deg, transparent, #000 4px, #000 calc(100% - 4px), transparent), linear-gradient(transparent, #000 4px, #000 calc(100% - 4px), transparent);
+  mask-composite: intersect;
+}
+.key.lit .key-light { opacity: 1; }
+/* Which key: a line in the accent around it, or along its part of the ring. */
+.key-ring { position: absolute; inset: 3px; border: 3px solid var(--accent); border-radius: 16px; opacity: 0; transition: opacity var(--quick); }
+.key.lit .key-ring { opacity: 1; }
+.key.pressed .key-ring { animation: ring 260ms ease-out; }
+@keyframes ring { from { transform: scale(0.93); } }
+.k-soft_left .key-ring, .k-soft_right .key-ring, .k-call .key-ring, .k-end .key-ring { inset: 0; }
+.k-ok .key-ring { border-radius: 50%; inset: 8px; }
+.k-up::after, .k-down::after, .k-left::after, .k-right::after {
+  content: ""; position: absolute; inset: 2px; border: 4px solid var(--accent); border-radius: 50%; opacity: 0; transition: opacity var(--quick);
+}
+.k-up.lit::after, .k-down.lit::after, .k-left.lit::after, .k-right.lit::after { opacity: 1; }
+.key.pressed .key-light { animation: press 260ms ease-out; }
+.key.lit.pressed .key-light { animation-name: press-lit; }
+@keyframes press { from { opacity: 1; } }
+@keyframes press-lit { from { opacity: 0.15; } }
+.k-soft_left .key-light, .k-soft_right .key-light, .k-call .key-light, .k-end .key-light { mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+.k-ok, .k-ok .key-light { border-radius: 50%; }
+.k-ok .key-light { mask-image: radial-gradient(closest-side, #000 78%, transparent 90%); }
+/* A direction is a quarter of the ring, without OK in its middle; neighbours overlap a little, or a dark line shows between them. */
+.k-up { clip-path: polygon(49% 50%, -1% 0, 101% 0, 51% 50%); }
+.k-down { clip-path: polygon(49% 50%, -1% 100%, 101% 100%, 51% 50%); }
+.k-left { clip-path: polygon(50% 49%, 0 -1%, 0 101%, 50% 51%); }
+.k-right { clip-path: polygon(50% 49%, 100% -1%, 100% 101%, 50% 51%); }
+.k-up .key-light, .k-down .key-light, .k-left .key-light, .k-right .key-light { mask-image: radial-gradient(closest-side, transparent 68%, #000 72%); }
+

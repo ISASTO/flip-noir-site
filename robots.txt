@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://isasto.github.io/flip-noir-site/sitemap.xml
