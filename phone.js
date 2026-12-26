@@ -1,12 +1,15 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
 import {BODY} from "./body.js";
+import {corners, prepareFold} from "./fold.js";
 import {SCREENS} from "./screens.js";
 
 const here = (file) => new URL(file, import.meta.url).href;
 const OUTER = SCREENS.outerSize;
-const STEPS = BODY.fold.length + 1; // from open to closed
-const FOLD_TIME = 750;
+const FOLD_TIME = 900;
+const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end
+
+export {prepareFold};
 
 function el(tag, cls, text) {
   const node = document.createElement(tag);
@@ -67,22 +70,6 @@ async function paint(canvas, file, index, columns, [width, height]) {
 
 const sheetOf = (picture) => `screens-${String(Math.floor(picture / SCREENS.sheet)).padStart(2, "0")}.webp`;
 
-let steps = null; // the pictures between open and closed, once a page needs them
-
-/** Fetches the steps between open and closed ahead of the first time the phone folds. */
-export function prepareFold() {
-  steps ||= Promise.all(BODY.fold.map(async (_, i) => {
-    const image = new Image();
-    image.src = here(`fold-${String(i + 1).padStart(2, "0")}.webp`);
-    await image.decode();
-    return image;
-  })).catch(() => {
-    steps = null;
-    return null;
-  });
-  return steps;
-}
-
 function canvas([width, height]) {
   const node = document.createElement("canvas");
   node.width = width;
@@ -124,8 +111,14 @@ function lay(node, [width, height], [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
     (x3 - x0 + h * x3) / height, (y3 - y0 + h * y3) / height, 0, h / height, 0, 0, 1, 0, x0, y0, 0, 1].join(",")})`;
 }
 
-const between = (a, b, s) => a + (b - a) * s;
-const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+const mix = ([a, b], s) => a.map((v, i) => v + (b[i] - v) * s);
+
+/** The calmest way from a place, at the speed it has there, to a stop at `goal`: no jolt at either end. Gives place and speed at t of 0 to 1. */
+function glide(from, speed, goal) {
+  const [d, v] = [goal - from, speed];
+  const [a, b, c] = [10 * d - 6 * v, 8 * v - 15 * d, 6 * d - 3 * v];
+  return (t) => [from + t * (v + t * t * (a + t * (b + t * c))), v + t * t * (3 * a + t * (4 * b + t * 5 * c))];
+}
 
 export function createPhone() {
   const fit = el("div", "phone-fit");
@@ -139,8 +132,10 @@ export function createPhone() {
   for (const id of ["up", "down", "left", "right", ...Object.keys(BODY.keys).filter((id) => !RING.has(id))]) open.append(key(id));
   phone.append(open, cover);
   const hinge = el("div", "hinge"); // the phone while it folds
-  const lid = {shell: canvas([1, 1]), inner: canvas(SCREENS.size), outer: canvas(OUTER)};
-  hinge.append(lid.shell, lid.inner, lid.outer);
+  const lid = {inner: canvas(SCREENS.size), outer: canvas(OUTER)};
+  lid.inner.className = "lid-inner";
+  lid.outer.className = "lid-outer";
+  hinge.append(lid.inner, lid.outer);
   fit.append(phone, hinge);
 
   let closed = false;
@@ -151,12 +146,22 @@ export function createPhone() {
   let moved = null; // where the wheel put the phone, if it did
   let bend = 0; // 0 is open, 1 is closed
   let turning = 0;
+  let speed = 0; // of the bend, for each second
+  let veil = 0; // how much of the drawn phone shows over the picture at rest
+  let ends = null; // the middle of the screen when open and when closed: x, y and scale
+  let here = null; // where the folding phone is drawn
+  let away = [0, 0, 0]; // how far that is from its way, and since when; it gets back to it calmly
+  let since = 0;
+  let beat = 0; // when it was last drawn
+  let gone = 0; // how much of the time to fold is over, from 0 to 1
+  const stale = {inner: true, outer: true}; // a screen that changed since it was laid on the folding phone
 
   const node = (id) => open.querySelector(`.key[data-key="${id}"]`);
 
   async function draw() {
     await paint(screen, sheetOf(picture), picture % SCREENS.sheet, SCREENS.columns, SCREENS.size);
     if (pointer) arrow();
+    stale.inner = true;
   }
 
   /** The mouse pointer, as the phone draws it: black with a white edge. */
@@ -186,8 +191,9 @@ export function createPhone() {
     paintOuter();
   }
 
-  function paintOuter() {
-    paint(outer, "screens-outer.webp", SCREENS.outer[outside], 99, OUTER);
+  async function paintOuter() {
+    await paint(outer, "screens-outer.webp", SCREENS.outer[outside], 99, OUTER);
+    stale.outer = true;
   }
 
   /** The part that has to be seen, from top to bottom: the screen, the upper keys and those that are talked about. */
@@ -223,6 +229,12 @@ export function createPhone() {
     return {x: even((room[0] - width * scale) / 2), y: even(-top * scale), scale, sharp, size, dots, top, seen, height};
   }
 
+  /** Where the phone reaches past the window it fades out. */
+  function edges(at) {
+    fit.classList.toggle("more-above", at.top > 1);
+    fit.classList.toggle("more-below", at.top + at.seen < at.height - 1);
+  }
+
   function place(glide = false) {
     const at = spot(closed);
     if (!at) return;
@@ -230,14 +242,13 @@ export function createPhone() {
     phone.style.transform = `translate(${at.x}px, ${at.y}px) scale(${at.scale})`;
     phone.classList.toggle("sharp", at.sharp);
     phone.classList.toggle("glide", glide);
-    fit.classList.toggle("more-above", at.top > 1);
-    fit.classList.toggle("more-below", at.top + at.seen < at.height - 1);
+    edges(at);
     phone.classList.add("placed");
     view = {top: at.top, scale: at.scale, last: at.height - at.seen};
   }
   let view = {top: 0, scale: 1, last: 0};
   new ResizeObserver(() => {
-    if (turning) finish();
+    if (turning) aim(); // the text beside it changed with the screen: it folds on, to where it belongs now
     else place();
   }).observe(fit);
   fit.addEventListener("wheel", (event) => {
@@ -248,33 +259,32 @@ export function createPhone() {
     place();
   }, {passive: false});
 
-  function finish() {
+  function finish(glide = false) {
     cancelAnimationFrame(turning);
-    turning = 0;
+    turning = speed = veil = 0;
+    here = null;
     bend = closed ? 1 : 0;
-    fit.classList.remove("folding");
+    fit.classList.remove("folding", "turning");
     phone.classList.toggle("closed", closed);
-    place();
+    place(glide);
   }
 
-  /** One step of the way between open and closed. The lid is a picture; both screens lie on it, each while it faces us. */
-  function step(at, pictures, ends) {
-    const n = Math.min(STEPS - 1, Math.max(1, Math.round(at * STEPS)));
-    const [x, y, scale] = [0, 1, 2].map((i) => between(ends[0][i], ends[1][i], at));
-    const {box: [left, top, width, height], inner, outer: outerCorners} = BODY.fold[n - 1];
+  /** The phone at `at` between open and closed. Both screens lie on the lid, each while it faces us. */
+  function step(at, stage, [x, y, scale]) {
     const dots = (window.devicePixelRatio || 1) * (fit.currentCSSZoom || 1);
-    const size = [fit.clientWidth, fit.clientHeight].map((v) => Math.round(v * dots));
-    if (lid.shell.width !== size[0]) lid.shell.width = size[0];
-    if (lid.shell.height !== size[1]) lid.shell.height = size[1];
-    const pen = lid.shell.getContext("2d");
-    pen.clearRect(0, 0, ...size);
-    pen.drawImage(pictures[n - 1], (x + left * scale) * dots, (y + top * scale) * dots, width * scale * dots, height * scale * dots);
-    for (const [copy, from, corners, own] of [[lid.inner, screen, inner, SCREENS.size], [lid.outer, outer, outerCorners, OUTER]]) {
-      copy.hidden = !corners;
-      if (!corners) continue;
-      if (copy.width !== from.width) [copy.width, copy.height] = [from.width, from.height];
-      copy.getContext("2d").drawImage(from, 0, 0);
-      lay(copy, own, corners.map(([a, b]) => [x + a * scale, y + b * scale]));
+    const size = [fit.clientWidth, fit.clientHeight].map((v) => Math.max(1, Math.round(v * dots)));
+    stage.draw(at, size, x * size[0] / fit.clientWidth, y * size[1] / fit.clientHeight, scale * dots);
+    for (const [name, from, own] of [["inner", screen, SCREENS.size], ["outer", outer, OUTER]]) {
+      const copy = lid[name];
+      const four = corners(name, at);
+      copy.hidden = !four;
+      if (!four) continue;
+      if (stale[name] || copy.width !== from.width) {
+        stale[name] = false;
+        [copy.width, copy.height] = [from.width, from.height];
+        copy.getContext("2d").drawImage(from, 0, 0);
+      }
+      lay(copy, own, four.map(([a, b]) => [x + a * scale, y + b * scale]));
     }
   }
 
@@ -284,29 +294,85 @@ export function createPhone() {
     return [at.x + (left + width / 2) * at.scale, at.y + (top + height / 2) * at.scale, at.scale];
   }
 
+  function goals() {
+    const [flat, shut] = [spot(false), spot(true)];
+    return flat && shut && [middle(flat, BODY.open), middle(shut, BODY.closed)];
+  }
+
+  /** Where it has to go may change on the way. It never leaps there: it goes on from where it is. */
+  function aim() {
+    if (gone >= 1) { // it has arrived already
+      finish(true);
+      return;
+    }
+    ends = goals() || ends;
+    if (!here || !ends) return;
+    away = mix(ends, bend).map((v, i) => here[i] - v);
+    since = gone;
+  }
+
+  /** Where the picture at rest is at this moment, even while it still glides. */
+  function resting() {
+    const now = new DOMMatrix(getComputedStyle(phone).transform);
+    phone.classList.remove("glide");
+    phone.style.transform = `translate(${now.e}px, ${now.f}px) scale(${now.a})`;
+    return middle({x: now.e, y: now.f, scale: now.a}, phone.classList.contains("closed") ? BODY.closed : BODY.open);
+  }
+
   async function fold() {
     cancelAnimationFrame(turning);
-    const before = bend === (closed ? 0 : 1) ? spot(!closed) : null; // where it stands now: the keys in sight may be others afterwards
+    const moving = turning > 0 && here; // turned round on its way
     turning = -1;
     const mine = {};
     fold.last = mine;
-    const pictures = await Promise.race([prepareFold(), new Promise((done) => setTimeout(done, 1200, null))]);
+    const stage = await Promise.race([prepareFold(), new Promise((done) => setTimeout(done, 1200, null))]);
     if (fold.last !== mine) return; // it was turned round meanwhile
-    const now = {[closed ? "from" : "to"]: spot(false), [closed ? "to" : "from"]: spot(true)};
-    if (before) now.from = before;
-    if (!pictures || !now.from || !now.to || !fit.isConnected) return finish();
-    const ends = closed ? [middle(now.from, BODY.open), middle(now.to, BODY.closed)] : [middle(now.to, BODY.open), middle(now.from, BODY.closed)];
-    const start = bend;
+    ends = goals();
+    if (!stage || !ends || !fit.isConnected) return finish();
+    if (!closed) edges(spot(false)); // not only once it has arrived
+    here = moving || resting();
+    gone = 0;
+    aim();
+    const from = bend;
     const goal = closed ? 1 : 0;
-    const time = FOLD_TIME * Math.abs(goal - start);
-    let began = null;
+    const time = FOLD_TIME * (0.5 + 0.5 * Math.abs(goal - from));
+    const way = glide(from, speed * time / 1000, goal);
+    if (stage.element.parentNode !== hinge) {
+      stage.element.dispatchEvent(new Event("taken")); // another phone was still folding: that one is done
+      hinge.prepend(stage.element);
+    }
+    stage.element.addEventListener("taken", () => turning > 0 && finish(), {once: true});
+    let [passed, last, left, there] = [0, moving ? beat : null, MEET[1], false];
     const frame = (clock) => {
-      began ??= clock;
-      const part = time ? Math.min(1, (clock - began) / time) : 1;
-      if (part >= 1) return finish();
-      bend = between(start, goal, ease(part));
-      step(bend, pictures, ends);
-      fit.classList.add("folding");
+      if (stage.lost() || !fit.isConnected || !fit.clientHeight) return finish();
+      const ms = last === null ? 0 : Math.min(34, Math.max(0, clock - last)); // after a hitch it goes on, it does not leap
+      last = beat = clock;
+      passed += ms;
+      const part = gone = Math.min(1, passed / time);
+      if (part < 1) {
+        const [at, pace] = way(part);
+        bend = Math.min(1, Math.max(0, at));
+        speed = pace * 1000 / time;
+        veil = Math.min(1, veil + ms / MEET[0]);
+      } else {
+        if (!there) { // the picture at rest takes over under it
+          there = true;
+          [bend, speed, veil] = [goal, 0, 1];
+          phone.classList.toggle("closed", closed);
+          place();
+          fit.classList.remove("folding");
+        }
+        left -= ms;
+        veil = Math.max(0, left / MEET[1]);
+        if (!veil) return finish();
+      }
+      const back = part < 1 ? (part - since) / (1 - since) : 1;
+      const drift = (1 - back) ** 3 * (1 + 3 * back + 6 * back * back); // from 1 to 0, as calmly
+      here = mix(ends, bend).map((v, i) => v + away[i] * drift);
+      step(bend, stage, here);
+      hinge.style.opacity = veil;
+      fit.classList.add("turning");
+      if (veil >= 1 && part < 1) fit.classList.add("folding");
       turning = requestAnimationFrame(frame);
     };
     turning = requestAnimationFrame(frame);
@@ -340,7 +406,8 @@ export function createPhone() {
     need(ids) {
       wanted = [...ids];
       moved = null;
-      if (!turning) place(true);
+      if (turning > 0) aim();
+      else if (!turning) place(true);
     },
     light(ids) {
       for (const item of open.querySelectorAll(".key")) item.classList.toggle("lit", ids.includes(item.dataset.key));
