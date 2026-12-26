@@ -1,7 +1,7 @@
 // The phone between open and closed, drawn anew for every picture of the display, whatever its rate: 60, 120, 160 a second. film/program.py made
 // pictures of the lid and of the lower half at even steps; each is put on a tight hull of its part, stood at the exact angle, and shown through
 // the two nearest steps. So nothing jumps from step to step, and only a few hundred triangles are drawn.
-import {FOLD} from "./fold-parts.js";
+import {FOLD} from "./fold-parts.js?v=a85b0b40b6";
 
 const PARTS = ["base", "lid"]; // the lid lies in front
 
@@ -192,7 +192,7 @@ export function prepareFold() {
     const stage = start();
     if (!stage) return null;
     const pictures = list.map(async ([part, step]) => {
-      const answer = await fetch(new URL(`fold-${part}-${String(step).padStart(2, "0")}.webp`, import.meta.url));
+      const answer = await fetch(new URL(`fold-${part}-${String(step).padStart(2, "0")}.webp?v=a85b0b40b6`, import.meta.url));
       if (!answer.ok) throw new Error("fold");
       return createImageBitmap(await answer.blob(), {premultiplyAlpha: "premultiply", colorSpaceConversion: "none"});
     });
