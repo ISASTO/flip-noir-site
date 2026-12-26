@@ -37,13 +37,30 @@ function startPage(stage) {
   stage.append(phone.element);
   const parts = [...document.querySelectorAll("[data-show]")];
   let run = null;
+  const last = {outer: "outer", inner: "home"}; // what each screen showed last
+
+  // A click closes or opens it; from then on it is the visitor's, until another part of the page is in the middle.
+  const turn = () => {
+    run = {};
+    phone.show(phone.closed ? last.inner : last.outer);
+  };
+  phone.element.setAttribute("role", "button");
+  phone.element.setAttribute("aria-description", "opens or closes the phone");
+  phone.element.tabIndex = 0;
+  phone.element.addEventListener("click", turn);
+  phone.element.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    turn();
+  });
 
   async function play(part) {
     const mine = run = {};
     const names = part.dataset.show.split(" ");
     for (const [i, name] of names.entries()) {
       if (run !== mine) return;
-      await phone.show(name, part.dataset.about);
+      last[name.startsWith("outer") ? "outer" : "inner"] = name;
+      await phone.show(name, part.dataset.about, Number(part.dataset.fold) || undefined);
       if (quiet.matches) return;
       if (i < names.length - 1) await sleep(Number(part.dataset.hold) || 2600);
       await seen();

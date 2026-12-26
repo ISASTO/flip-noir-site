@@ -139,6 +139,9 @@ export function createPhone() {
   fit.append(phone, hinge);
 
   let closed = false;
+  let begun = false; // the first screen is simply there: nothing folds for it
+  let drawn = false; // and the phone appears together with it, never blank
+  let pace = FOLD_TIME;
   let picture = SCREENS.names.home;
   let outside = "outer";
   let pointer = null;
@@ -243,7 +246,7 @@ export function createPhone() {
     phone.classList.toggle("sharp", at.sharp);
     phone.classList.toggle("glide", glide);
     edges(at);
-    phone.classList.add("placed");
+    phone.classList.toggle("placed", drawn);
     view = {top: at.top, scale: at.scale, last: at.height - at.seen};
   }
   let view = {top: 0, scale: 1, last: 0};
@@ -335,7 +338,7 @@ export function createPhone() {
     aim();
     const from = bend;
     const goal = closed ? 1 : 0;
-    const time = FOLD_TIME * (0.5 + 0.5 * Math.abs(goal - from));
+    const time = pace * (0.5 + 0.5 * Math.abs(goal - from));
     const way = glide(from, speed * time / 1000, goal);
     if (stage.element.parentNode !== hinge) {
       stage.element.dispatchEvent(new Event("taken")); // another phone was still folding: that one is done
@@ -382,25 +385,33 @@ export function createPhone() {
 
   return {
     element: fit,
-    /** Shows a screen by its name or number; one of the outer screen closes the phone. */
-    show(name, description) {
+    /** Shows a screen by its name or number; one of the outer screen closes the phone. It folds in `time` ms. */
+    show(name, description, time = FOLD_TIME) {
       const shut = name in SCREENS.outer;
       const turns = shut !== closed;
+      const first = !begun;
+      begun = true;
       closed = shut;
+      pace = time;
       pointer = null;
-      if (closed) {
-        outside = name;
-        paintOuter();
-      } else {
-        picture = SCREENS.names[name] ?? name;
-        draw();
+      if (closed) outside = name;
+      else picture = SCREENS.names[name] ?? name;
+      const painted = closed ? paintOuter() : draw();
+      if (first) {
+        painted.catch(() => {}).then(() => {
+          drawn = true;
+          phone.classList.add("placed");
+        });
       }
       if (description) fit.setAttribute("aria-label", description);
       moved = null;
-      if (turns && fit.isConnected && fit.clientHeight && !still()) return fold();
+      if (turns && !first && fit.isConnected && fit.clientHeight && !still()) return fold();
       if (turns) finish();
       else if (!turning) place(true);
       return undefined;
+    },
+    get closed() {
+      return closed;
     },
     /** The keys that have to be in sight, without lighting them. */
     need(ids) {
