@@ -1,10 +1,10 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
-import {BODY} from "./body.js?v=a85b0b40b6";
-import {corners, prepareFold} from "./fold.js?v=a85b0b40b6";
-import {SCREENS} from "./screens.js?v=a85b0b40b6";
+import {BODY} from "./body.js?v=a4a7609326";
+import {corners, prepareFold} from "./fold.js?v=a4a7609326";
+import {SCREENS} from "./screens.js?v=a4a7609326";
 
-const here = (file) => new URL(file + "?v=a85b0b40b6", import.meta.url).href;
+const here = (file) => new URL(file + "?v=a4a7609326", import.meta.url).href;
 const OUTER = SCREENS.outerSize;
 const FOLD_TIME = 900;
 const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end

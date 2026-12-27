@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Unlocking (rooting) a new Flip 2 | Flip Noir</title>
+<meta name="description" content="How to check your Flip 2 model and build before unlocking (rooting) it, what gets erased and when to stop.">
+<link rel="canonical" href="https://isasto.github.io/flip-noir-site/unlock.html">
+<meta property="og:title" content="Unlocking (rooting) a new Flip 2 | Flip Noir">
+<meta property="og:description" content="How to check your Flip 2 model and build before unlocking (rooting) it, what gets erased and when to stop.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isasto.github.io/flip-noir-site/unlock.html">
+<meta property="og:image" content="https://isasto.github.io/flip-noir-site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=a4a7609326">
+<link rel="stylesheet" href="phone.css?v=a4a7609326">
+<script type="module" src="menu.js?v=a4a7609326"></script>
+</head>
+<body class="unlock">
+<a class="skip" href="#main">skip to the page</a>
+<div class="site">
+<header class="side">
+<a class="wordmark" href="./"><svg class="logo" viewBox="0 0 14 24" width="14" height="24" aria-hidden="true"><rect x="1" y="1" width="12" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="6" width="6" height="6" rx="1" fill="currentColor"/></svg>flip noir</a>
+<nav class="pages" id="menu" aria-label="pages"><a class="page" href="./"><svg class="icon page-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M1.59,10L11.05,1.83L11.5,1.6L12,1.51L12.5,1.6L12.83,1.75L22.23,9.83L22.56,10.17L22.78,10.5L22.95,11L23,11.5L23,20L22.92,20.67L22.69,21.33L22.49,21.67L22.23,22L21.67,22.49L21,22.83L20.33,22.98L4,23L3.33,22.92L2.67,22.69L2.33,22.49L2,22.23L1.51,21.67L1.17,21L1.02,20.33L1.01,11.33L1.05,11L1.15,10.67L1.32,10.33ZM3.1,11.33L3,11.5L3,20L3.06,20.33L3.14,20.5L3.26,20.67L3.5,20.86L3.67,20.94L4,21L8,21L8,13.17L8.17,13L15.83,13L16,13.17L16,21L20.17,20.98L20.54,20.83L20.74,20.67L20.86,20.5L20.98,20.17L21,19.83L21,11.5L20.9,11.33L12,3.64ZM10,15L10,21L14,21L14,15Z"/></svg>start</a><a class="page" href="apps.html"><svg class="icon page-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M2.51,2.67L2.83,2.38L3.17,2.18L3.5,2.06L4,2L9.17,2.01L9.5,2.06L9.83,2.18L10.33,2.51L10.62,2.83L10.82,3.17L10.94,3.5L11,4L10.99,9.17L10.94,9.5L10.82,9.83L10.49,10.33L10.17,10.62L9.83,10.82L9.5,10.94L9,11L3.83,10.99L3.5,10.94L3.17,10.82L2.67,10.49L2.38,10.17L2.18,9.83L2.06,9.5L2,9L2.01,3.83L2.06,3.5L2.18,3.17ZM2.51,13.67L2.83,13.38L3.17,13.18L3.5,13.06L4,13L9.17,13.01L9.5,13.06L9.83,13.18L10.33,13.51L10.62,13.83L10.82,14.17L10.94,14.5L11,15L10.99,20.17L10.94,20.5L10.82,20.83L10.49,21.33L10.17,21.62L9.83,21.82L9.5,21.94L9,22L3.83,21.99L3.5,21.94L3.17,21.82L2.67,21.49L2.38,21.17L2.18,20.83L2.06,20.5L2,20L2.01,14.83L2.06,14.5L2.18,14.17ZM4,4L4,9L9,9L9,4ZM4,15L4,20L9,20L9,15ZM13.51,2.67L13.83,2.38L14.17,2.18L14.5,2.06L15,2L20.17,2.01L20.5,2.06L20.83,2.18L21.33,2.51L21.62,2.83L21.82,3.17L21.94,3.5L22,4L21.99,9.17L21.94,9.5L21.82,9.83L21.49,10.33L21.17,10.62L20.83,10.82L20.5,10.94L20,11L14.83,10.99L14.5,10.94L14.17,10.82L13.67,10.49L13.38,10.17L13.18,9.83L13.06,9.5L13,9L13.01,3.83L13.06,3.5L13.18,3.17ZM13.51,13.67L13.83,13.38L14.17,13.18L14.5,13.06L15,13L20.17,13.01L20.5,13.06L20.83,13.18L21.33,13.51L21.62,13.83L21.82,14.17L21.94,14.5L22,15L21.99,20.17L21.94,20.5L21.82,20.83L21.49,21.33L21.17,21.62L20.83,21.82L20.5,21.94L20,22L14.83,21.99L14.5,21.94L14.17,21.82L13.67,21.49L13.38,21.17L13.18,20.83L13.06,20.5L13,20L13.01,14.83L13.06,14.5L13.18,14.17ZM15,4L15,9L20,9L20,4ZM15,15L15,20L20,20L20,15Z"/></svg>the apps</a><a class="page" href="learn.html"><svg class="icon page-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M6.33,3.36L7,2.76L7.83,2.18L8.5,1.81L9.33,1.46L10.17,1.22L11.17,1.05L12,1L12.83,1.05L13.83,1.22L14.67,1.46L15.5,1.81L16.17,2.18L17,2.76L17.67,3.36L18.24,4L18.82,4.83L19.19,5.5L19.48,6.17L19.74,7L19.88,7.67L19.98,8.5L19.99,9.33L19.91,10.17L19.79,10.83L19.41,12L18.83,13.15L18.1,14.17L17.15,15.17L15.5,18L8.5,18L6.85,15.17L6,14.28L5.18,13.17L4.89,12.67L4.59,12L4.22,10.83L4.02,9.5L4.01,8.83L4.05,8.17L4.18,7.33L4.3,6.83L4.52,6.17L4.81,5.5L5.17,4.85L5.5,4.34L5.9,3.83ZM7.69,4.83L7.13,5.5L6.63,6.33L6.24,7.33L6.04,8.33L6.01,9.33L6.15,10.33L6.41,11.17L6.83,12.04L7.5,12.95L8.48,14L9.67,16L11,16L10.98,12.5L8.9,10.67L8.75,10.5L8.66,10.33L8.6,10L8.66,9.67L8.75,9.5L8.9,9.33L9.17,9.16L9.5,9.1L9.83,9.16L10.1,9.33L12,11L14,9.25L14.33,9.12L14.67,9.12L14.84,9.17L15.17,9.4L15.34,9.67L15.4,10L15.33,10.34L15.1,10.67L13.02,12.5L13,12.67L13,16L14.33,16L15.52,14L16.6,12.83L17.08,12.17L17.58,11.17L17.84,10.33L17.99,9.33L17.99,8.67L17.91,8L17.81,7.5L17.59,6.83L17.37,6.33L17.09,5.83L16.67,5.24L16.31,4.83L15.76,4.33L15.17,3.91L14.67,3.63L14,3.35L13.33,3.15L12.67,3.04L12,3L11.33,3.04L10.67,3.15L10,3.35L9.33,3.63L8.83,3.91L8.24,4.33ZM8.26,20.33L8.45,20.17L8.67,20.06L9,20L15.17,20.01L15.55,20.17L15.83,20.45L15.99,20.83L15.99,21.17L15.87,21.5L15.67,21.74L15.5,21.87L15.17,21.99L8.83,21.99L8.5,21.87L8.33,21.74L8.17,21.55L8.06,21.33L8.01,21.17L8.01,20.83L8.13,20.5Z"/></svg>learn</a><a class="page" href="get.html"><svg class="icon page-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M4.17,4.28L5,3.51L5.83,2.89L6.83,2.29L7.8,1.83L8.83,1.47L9.83,1.22L10.83,1.06L12,1L13.17,1.06L14.17,1.22L15.17,1.47L16.17,1.82L17.17,2.29L18.08,2.83L18.98,3.5L19.72,4.17L20.49,5L21.11,5.83L21.71,6.83L22.17,7.8L22.53,8.83L22.78,9.83L22.94,10.83L23,12L22.94,13.17L22.78,14.17L22.53,15.17L22.18,16.17L21.71,17.17L21.17,18.08L20.5,18.98L19.83,19.72L19,20.49L18.17,21.11L17.17,21.71L16.2,22.17L15.17,22.53L14.17,22.78L13.17,22.94L12,23L10.83,22.94L9.83,22.78L8.83,22.53L7.83,22.18L6.83,21.71L5.92,21.17L5.02,20.5L4.28,19.83L3.51,19L2.89,18.17L2.29,17.17L1.83,16.2L1.47,15.17L1.22,14.17L1.06,13.17L1,12L1.06,10.83L1.22,9.83L1.47,8.83L1.82,7.83L2.29,6.83L2.83,5.92L3.5,5.02ZM5.67,5.61L5.01,6.33L4.52,7L4.11,7.67L3.71,8.5L3.4,9.33L3.19,10.17L3.06,11L3,12L3.04,12.83L3.16,13.67L3.35,14.5L3.67,15.4L4.02,16.17L4.5,16.97L5.01,17.67L5.61,18.33L6.33,18.99L7,19.48L7.67,19.89L8.5,20.29L9.33,20.6L10.17,20.81L11,20.94L12,21L12.83,20.96L13.67,20.84L14.5,20.65L15.4,20.33L16.17,19.98L16.97,19.5L17.67,18.99L18.33,18.39L18.99,17.67L19.48,17L19.89,16.33L20.29,15.5L20.6,14.67L20.81,13.83L20.94,13L21,12L20.96,11.17L20.84,10.33L20.65,9.5L20.33,8.6L19.98,7.83L19.5,7.03L18.99,6.33L18.39,5.67L17.67,5.01L17,4.52L16.33,4.11L15.5,3.71L14.67,3.4L13.83,3.19L13,3.06L12,3L11.17,3.04L10.33,3.16L9.5,3.35L8.6,3.67L7.83,4.02L7.03,4.5L6.33,5.01ZM6.58,11.67L6.77,11.5L7,11.38L7.33,11.3L7.67,11.33L8,11.48L10.5,13.94L10.67,13.86L15.69,8.17L16,7.88L16.17,7.79L16.5,7.7L16.83,7.73L17,7.78L17.35,8L17.5,8.17L17.66,8.5L17.69,8.67L17.68,9L17.56,9.33L17.45,9.5L11.42,16.33L11.17,16.54L10.83,16.67L10.5,16.7L10.33,16.67L10,16.52L9.83,16.39L6.61,13.17L6.39,12.83L6.3,12.5L6.33,12.17L6.38,12Z"/></svg>get it</a><a class="page" href="questions.html"><svg class="icon page-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.4 9.6a2.6 2.6 0 1 1 3.9 2.3c-.9.5-1.3 1-1.3 1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1"/></svg>questions</a><a class="page" href="about.html"><svg class="icon page-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill-rule="evenodd" d="M4.83,1.93L5.17,1.63L5.67,1.31L6.17,1.12L6.83,1L17.17,1L17.83,1.12L18.5,1.4L19.07,1.83L19.49,2.33L19.76,2.83L19.96,3.5L20,4L20,10L19.94,10.33L19.87,10.5L19.67,10.74L19.5,10.87L19.33,10.94L19,11L5,11L4.67,10.94L4.5,10.87L4.26,10.67L4.13,10.5L4.06,10.33L4,10L4,3.83L4.08,3.33L4.24,2.83L4.51,2.33ZM4.26,13.33L4.45,13.17L4.67,13.06L5,13L19,13L19.33,13.06L19.5,13.13L19.67,13.26L19.87,13.5L19.94,13.67L20,14L20,20.17L19.88,20.83L19.69,21.33L19.49,21.67L19.24,22L18.67,22.49L18,22.83L17.33,22.98L7,23L6.33,22.92L5.67,22.69L5.12,22.33L4.63,21.83L4.24,21.17L4.04,20.5L4,20L4,14L4.06,13.67ZM6.33,3.26L6.17,3.45L6.06,3.67L6,4L6,9L18,9L17.99,3.83L17.83,3.45L17.67,3.26L17.5,3.13L17.33,3.06L17,3L7,3L6.67,3.06ZM6,15L6.01,20.17L6.13,20.5L6.26,20.67L6.45,20.83L6.67,20.94L7,21L17,21L17.33,20.94L17.55,20.83L17.74,20.67L17.94,20.33L18,20L18,15ZM7,17.17L7.17,17L8.83,17L9,17.17L9,18.83L8.83,19L7.17,19L7,18.83ZM11.17,17L12.83,17L13,17.17L13,18.83L12.83,19L11.17,19L11,18.83L11,17.17ZM15.17,17L16.83,17L17,17.17L17,18.83L16.83,19L15.17,19L15,18.83L15,17.17Z"/></svg>about</a><a class="soft menu-close" id="menu-close" href="#main">back</a></nav>
+</header>
+<main class="main" id="main" tabindex="-1">
+<article class="unlock">
+
+<h1>Unlocking (rooting) a new Flip 2</h1>
+<p>This is about rooting: opening the phone so that it takes other apps. It has nothing to do with carrier unlocking, and it doesn't make a locked phone work with another carrier.</p>
+
+<h2>Got a Dumbphone 2? Skip all of this</h2>
+<p><strong>The Dumbphone 2 from dumb.co comes already rooted.</strong> It's a TCL Flip 2, and everything on this page is already done. Plug it in, start the Flip Noir program and go.</p>
+<p>If you don't have a phone yet, that's the one I'd get. It's what I started with, and it's much safer than rooting a new Flip 2 yourself: nothing to erase and nothing to flash. The catch is their plan. According to dumb.co you have to pay for at least four months of it before you can cancel. I'm not connected to them.</p>
+<p>The rest of this page is for a Flip 2 from anywhere else.</p>
+
+<h2>Before you start</h2>
+<p><strong>I haven't tried these steps on a new phone myself.</strong> Mine was a Dumbphone 2. I put this together from what other people did and wrote down, and I checked their files and commands as far as I could.</p>
+<p><strong>This erases the phone.</strong> Texts, contacts, photos, settings, all of it. It can also leave you with a phone that doesn't start.</p>
+
+<h2>Don't do this if</h2>
+<ul class="plain">
+<li>it's your only phone, or it has to work tomorrow</li>
+<li>there's anything on it you can't lose</li>
+<li>you'd be guessing at any step</li>
+<li>your model and build aren't in the list below</li>
+</ul>
+
+<h2>Is your phone on the list?</h2>
+<p>You need two things: the model and the build. The model is in settings, about phone. For the build, dial <code>*#*#4636#*#*</code> and look for the software version. The four letters and numbers count, like KEFS or UPCI.</p>
+<table>
+<thead><tr><th>Phone</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><strong>T408DL, KEFS</strong></td><td>Route A. One person did it and wrote that all of it works.</td></tr>
+<tr><td><strong>T408DL, KEEZ</strong></td><td>Route A, with the other boot image. neutronscott, who made it, used it on his own phone.</td></tr>
+<tr><td><strong>T408DL, KEKA</strong></td><td><strong>Stop.</strong> The image hangs, and the one made for KEKA didn't let apps in.</td></tr>
+<tr><td><strong>T408DL, any other build</strong></td><td>Stop. I found nobody who used these exact files on it.</td></tr>
+<tr><td><strong>4058G, UPCI</strong></td><td>Route B, and only with a Mac. One person did it, once.</td></tr>
+<tr><td><strong>4058G, any other build</strong></td><td>Stop for now. One person says the usual image worked on a 4058G, but not on which build. My own runs something very close to it, but not the public file.</td></tr>
+<tr><td><strong>4058E</strong></td><td><strong>Stop.</strong></td></tr>
+<tr><td><strong>4058W</strong></td><td><strong>Stop.</strong></td></tr>
+<tr><td><strong>Anything else</strong></td><td>Stop.</td></tr>
+</tbody>
+</table>
+<p><strong>4058E:</strong> the usual image left several of these stuck at the logo or restarting forever. People got further with an image made for their exact Canadian build. I can't tell you which one is yours.</p>
+<p><strong>4058W:</strong> some people rooted older ones. Two others put software from another Flip 2 model on theirs, and those phones don't even show a logo now. I found nothing about the newest builds, so I won't send you there.</p>
+<p>"Stop" doesn't mean it's impossible. It means you'd be the first, or nearly.</p>
+
+<h2>Three rules</h2>
+<ol class="plain">
+<li><strong>Never lock the phone again afterwards.</strong> Somebody did, and the phone does nothing but restart.</li>
+<li><strong>Never let TCL update it afterwards.</strong> One phone died after an update.</li>
+<li><strong>Never share the copies you make in step 13.</strong> They hold your phone's identity and radio settings. Not even with somebody who wants to help.</li>
+</ol>
+
+<h2>Route A: T408DL</h2>
+<p>You need a Windows or Linux computer, a USB cable that carries data, and an evening. The evening is my guess. If the cable or a port gives trouble, try a USB 2 port. Several people had problems with USB 3.</p>
+<p>On Windows, use Command Prompt, not PowerShell. PowerShell can damage the copies.</p>
+
+<h3>Get ready</h3>
+<p>Nothing in this part changes the phone, apart from one setting.</p>
+<p class="step"><strong>1. Save what you want to keep.</strong><br>
+Plug the phone in, choose file transfer, and copy your photos and music. Write down the rest. I found no way to copy texts off a phone that refuses apps.</p>
+<p class="step"><strong>2. Charge the phone.</strong><br>
+All the way.</p>
+<p class="step"><strong>3. Turn on USB debugging.</strong><br>
+Settings, about phone, software information. Go down to SVN and press the left soft key eight times. Go back to about phone, open developer options and turn on USB debugging. If that does nothing, dial <code>*#*#33284#*#*</code>.
+You should see: USB debugging is on.
+If neither works, stop here. You need it again later, and it won't get easier.</p>
+<p class="step"><strong>4. Make a folder for the files.</strong><br>
+Call it <code>flip</code>. Everything goes in there.</p>
+<p class="step"><strong>5. Get Google's tools.</strong><br>
+Download <a href="https://developer.android.com/tools/releases/platform-tools">Platform-Tools</a>, and put the files from the zip straight into <code>flip</code>.</p>
+<p class="step"><strong>6. Get the tool that opens fastboot.</strong><br>
+Fastboot is the mode in which the phone takes new software.</p>
+<ul class="plain">
+<li>Windows: <code>autobooter.exe</code> from <a href="https://github.com/neutronscott/flip2/releases/tag/v2024.06.10b">this release</a>.</li>
+<li>Linux: <a href="https://gist.github.com/neutronscott/2e4179af74c2fadec101a184fbb6a89e">mtk-bootseq.py</a>, and run <code>sudo apt install python3-serial</code>.</li>
+</ul>
+<p class="step"><strong>7. Windows only: install the driver.</strong><br>
+It's <a href="https://scottn.us/downloads/mtkdrivers.exe">mtkdrivers.exe</a>. Then restart the computer.
+I have to be honest about this one: the site's certificate has expired, and nobody published a checksum. So you can't check that you got the right file. If that bothers you, use Linux. It doesn't need the driver.</p>
+<p class="step"><strong>8. Get the three files for the phone.</strong></p>
+<table>
+<thead><tr><th>File</th><th>From</th></tr></thead>
+<tbody>
+<tr><td><code>recovery2.img</code></td><td><a href="http://scottn.us/downloads/recovery2.img">http://scottn.us/downloads/recovery2.img</a></td></tr>
+<tr><td><code>neutron.img</code> for KEFS</td><td><a href="https://github.com/neutronscott/flip2/releases/tag/v2024.09.17.kefs">release v2024.09.17.kefs</a></td></tr>
+<tr><td><code>neutron.img</code> for KEEZ</td><td><a href="https://github.com/neutronscott/flip2/releases/tag/v2024.06.10b">release v2024.06.10b</a></td></tr>
+<tr><td><code>Magisk-v27.0.apk</code></td><td><a href="https://github.com/topjohnwu/Magisk/releases/tag/v27.0">Magisk's releases</a></td></tr>
+</tbody>
+</table>
+<p>Take only the <code>neutron.img</code> for your build. The two have the same name and are not the same file.</p>
+<p class="step"><strong>9. Check them.</strong><br>
+Open Command Prompt or a terminal in the <code>flip</code> folder.</p>
+<ul class="plain">
+<li>Windows: <code>certutil -hashfile recovery2.img SHA256</code>, then the same with the other two names.</li>
+<li>Linux: <code>sha256sum recovery2.img neutron.img Magisk-v27.0.apk</code></li>
+</ul>
+<p>You should see exactly this:</p>
+<pre tabindex="0"><code>recovery2.img           394ad6bb38321565b121dec8c5dff098cd238919b766f9cbc0c994f4f0a376ac
+neutron.img for KEFS    31237917ef51fa6e7ee588da1cfc84bb378859de2d49681fdd4f84290841d3c1
+neutron.img for KEEZ    49c364368c055e79d0892d9a04e1a7885a4f84cdb669fe41fac9d1b7d4f55d1a
+Magisk-v27.0.apk        f511bd33d3242911d05b0939f910a3133ef2ba0e0ff1e098128f9f3cd0c16610</code></pre>
+<p>One letter different: delete the file and don't go on. The first number is from jackharvest, and I got the same. The others I made from the downloads myself.</p>
+<p class="step"><strong>10. Check the phone once more.</strong><br>
+Plug it in, allow the computer on the phone, and type:</p>
+<pre tabindex="0"><code>adb shell getprop ro.build.fingerprint</code></pre>
+<p>You should see a line with <code>T408DL</code> and with your build, <code>KEFS</code> or <code>KEEZ</code>. Anything else: stop.</p>
+<p>On Linux, use <code>./adb</code> and <code>./fastboot</code> if the plain names aren't found.</p>
+
+<h3>Unlock</h3>
+<p class="step"><strong>11. Take out the SIM card.</strong><br>
+Leave it out, and leave Wi-Fi off, until step 20. The erased phone would go looking for updates.</p>
+<p class="step"><strong>12. Open fastboot.</strong></p>
+<p><em>Windows, the first time only:</em> turn the phone off, plug it in, wait until Windows has noticed it, and unplug it. Without that the tool says "No MTK Preloader ports found!".</p>
+<p>Then, with the phone off, the battery in and the cable <strong>not</strong> plugged in, start the tool:</p>
+<ul class="plain">
+<li>Windows: <code>autobooter.exe</code></li>
+<li>Linux: <code>sudo python3 mtk-bootseq.py FASTBOOT /dev/ttyACM0</code></li>
+</ul>
+<p>Now plug in the phone and press nothing.
+You should see: <code>=&gt; FASTBOOT mode</code> on the phone. On the computer, <code>fastboot devices</code> shows one line.
+If the phone just starts normally, turn it off and try again. The phone only listens for 2 or 3 seconds. If it keeps failing, start the tool and put the battery in while the cable is connected. People disagree about which works better.</p>
+<p><strong>This is the last moment to change your mind.</strong> Until here nothing is erased.</p>
+<p class="step"><strong>13. Unlock, then copy the phone's own parts.</strong><br>
+This is the longest step, so it's in five pieces.</p>
+<p><em>13a.</em> Unlock it. <strong>This erases the phone.</strong></p>
+<pre tabindex="0"><code>fastboot flashing unlock</code></pre>
+<p>The phone asks. Press volume up.
+Then type <code>fastboot getvar unlocked</code>. You should see <code>unlocked: yes</code>.</p>
+<p>You may have read that "OEM unlocking" must be on first. neutronscott, who worked this out, wrote that he never opened that menu on his T408DL.</p>
+<p><em>13b.</em> Put on the recovery that can make copies.</p>
+<pre tabindex="0"><code>fastboot flash recovery recovery2.img</code></pre>
+<p>You should see <code>OKAY</code> twice. This replaces TCL's own recovery for good. There's no way to save that one first.</p>
+<p><em>13c.</em> Start it.</p>
+<pre tabindex="0"><code>fastboot reboot recovery</code></pre>
+<p>Red lines about <code>/cache</code> are normal. Then:</p>
+<pre tabindex="0"><code>adb shell su -c id</code></pre>
+<p>You should see <code>uid=0(root)</code>. If not, stop. The phone's normal software hasn't been touched, so it should still start.</p>
+<p><em>13d.</em> Copy. Paste these one at a time and wait for each to finish.</p>
+<pre tabindex="0"><code>adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/boot 2&gt;/dev/null'" &gt; boot.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/proinfo 2&gt;/dev/null'" &gt; proinfo.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/nvram 2&gt;/dev/null'" &gt; nvram.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/nvdata 2&gt;/dev/null'" &gt; nvdata.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/nvcfg 2&gt;/dev/null'" &gt; nvcfg.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/protect1 2&gt;/dev/null'" &gt; protect1.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/protect2 2&gt;/dev/null'" &gt; protect2.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/persist 2&gt;/dev/null'" &gt; persist.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/seccfg 2&gt;/dev/null'" &gt; seccfg.img
+adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/vbmeta 2&gt;/dev/null'" &gt; vbmeta.img</code></pre>
+<p><em>13e.</em> Check the copies. Ask the phone for its checksums:</p>
+<pre tabindex="0"><code>adb shell "su -c 'cd /dev/block/by-name &amp;&amp; busybox sha256sum boot proinfo nvram nvdata nvcfg protect1 protect2 persist seccfg vbmeta'"</code></pre>
+<p>Then check your files the way you did in step 9. Every pair must match. If one doesn't, copy it again. I put this command together from one jackharvest uses. I haven't seen anybody run it in this form.</p>
+<p class="step"><strong>14. Check that the copy of boot is yours.</strong></p>
+<ul class="plain">
+<li>Windows: <code>findstr /m BKEFS boot.img</code></li>
+<li>Linux: <code>grep -c -a BKEFS boot.img</code></li>
+</ul>
+<p>For KEEZ, write <code>BKEEZ</code>.
+You should see the file's name on Windows, or a number that isn't 0 on Linux. Nothing, or 0: stop. The image you downloaded isn't for this phone.</p>
+<p class="step"><strong>15. Put a second copy of the files somewhere private.</strong><br>
+A USB stick in a drawer is fine. <code>boot.img</code> is your only way back. <strong>Without it, don't go on.</strong></p>
+
+<h3>Let apps in</h3>
+<p class="step"><strong>16. Open fastboot again.</strong><br>
+Take the battery out, put it back in, and do step 12 again. The phone can't get there by itself.</p>
+<p class="step"><strong>17. Flash the boot image.</strong></p>
+<pre tabindex="0"><code>fastboot flash boot neutron.img
+fastboot reboot</code></pre>
+<p>You should see <code>OKAY</code> twice, then the phone starts. The first start takes longer. Skip Wi-Fi when it asks.
+If it hangs at the logo or keeps restarting, go to "If it doesn't start" below.</p>
+<p class="step"><strong>18. Turn on USB debugging again.</strong><br>
+As in step 3. The phone forgot it. Plug it in and allow the computer.</p>
+<p class="step"><strong>19. Install Magisk.</strong><br>
+Magisk decides who may be root on the phone.</p>
+<pre tabindex="0"><code>adb install Magisk-v27.0.apk</code></pre>
+<p>You should see <code>Success</code>. If it says <code>INSUFFICIENT_STORAGE</code>, the phone isn't full. It's TCL's block. Restart the phone and try again. That's a known hiccup.</p>
+<p>Then dial <code>*#*#217703#*#*</code>, choose Magisk, and allow what it asks. The phone restarts. Magisk may offer to update itself. Say no. That fails on this phone.</p>
+<p class="step"><strong>20. Turn off TCL's updater.</strong><br>
+First look for it. When the phone asks about root, allow it. You have 10 seconds.</p>
+<pre tabindex="0"><code>adb shell su -c id
+adb shell "pm list packages | grep fota"</code></pre>
+<p>You should see <code>uid=0(root)</code>, then <code>package:com.tcl.fota.system</code>. Turn it off:</p>
+<pre tabindex="0"><code>adb shell "su -c 'pm disable-user --user 0 com.tcl.fota.system'"</code></pre>
+<p>You should see that its new state is <code>disabled-user</code>.</p>
+<p>That name comes from a 4058G. If your phone doesn't list it, I don't know what it's called there. Then don't accept an update, whatever the phone says.</p>
+<p>If root is denied at once without a question, you missed the 10 seconds. Open Magisk, go to Superuser, and turn on <code>com.android.shell</code>.</p>
+<p class="step"><strong>21. Put the SIM back.</strong><br>
+Make a call, send a text, and open something that needs mobile data.</p>
+<p>That's it. If Magisk installed in step 19, other apps will too.</p>
+
+<h2>Route B: 4058G on UPCI, with a Mac</h2>
+<p>This doesn't use a ready-made image. It takes your phone's own one and changes it. It's <a href="https://github.com/jackharvest/tcl-flip-macos-unlock">jackharvest's</a> work, and it was done on one phone. Don't run the scripts on Linux. There, the one that makes the copies deletes them again.</p>
+<p class="step"><strong>1.</strong> Do steps 1 to 4 and step 11 of route A.</p>
+<p class="step"><strong>2.</strong> Get the tools. You need <a href="https://brew.sh">Homebrew</a>.</p>
+<pre tabindex="0"><code>brew install --cask android-platform-tools
+brew install python@3.13
+git clone https://github.com/jackharvest/tcl-flip-macos-unlock.git
+cd tcl-flip-macos-unlock
+python3.13 -m venv .venv
+.venv/bin/python -m pip install pyserial</code></pre>
+<p>Stay in this folder. The two <code>.venv</code> lines are mine, not jackharvest's.</p>
+<p class="step"><strong>3.</strong> Check the phone: <code>adb shell getprop ro.build.fingerprint</code>
+You should see <code>4058G</code> and <code>UPCI</code>. Anything else: stop.</p>
+<p class="step"><strong>4.</strong> Download <a href="http://scottn.us/downloads/recovery2.img">http://scottn.us/downloads/recovery2.img</a> into this folder and check it with <code>shasum -a 256 recovery2.img</code>. The right number is in step 9 of route A.</p>
+<p class="step"><strong>5.</strong> Get Magisk's parts: <code>tools/setup-magisk.sh</code>
+You should see <code>OK</code> in every line.</p>
+<p class="step"><strong>6.</strong> Open fastboot. Phone off, battery in, cable out:</p>
+<pre tabindex="0"><code>.venv/bin/python tools/bootseq.py FASTBOOT</code></pre>
+<p>Plug the phone in. You should see <code>ACCEPTED</code>, and <code>=&gt; FASTBOOT mode</code> on the phone.</p>
+<p class="step"><strong>7.</strong> Do 13a, 13b and 13c of route A. <strong>13a erases the phone.</strong></p>
+<p class="step"><strong>8.</strong> Make the copies: <code>tools/dump-from-recovery.sh</code>
+It names the new folder under <code>backups</code>. No line should say <code>failed</code> or <code>EMPTY</code>.</p>
+<p class="step"><strong>9.</strong> Check <code>boot.img</code> in that folder. Write the folder's real name for <code>FOLDER</code>:</p>
+<pre tabindex="0"><code>ls -l backups/FOLDER/boot.img
+LC_ALL=C grep -c -a BUPCI backups/FOLDER/boot.img</code></pre>
+<p>You should see 25165824, and a number that isn't 0. Then put a second copy of the folder somewhere private.</p>
+<p class="step"><strong>10.</strong> Change the image: <code>tools/patch-boot.sh backups/FOLDER/boot.img</code>
+You should see <code>OK -- correct ABI for MT6739</code>. Without that line, stop.</p>
+<p class="step"><strong>11.</strong> Look at its size: <code>ls -l backups/FOLDER/magisk-patched-boot.img</code>
+It must be 25165824 too.</p>
+<p class="step"><strong>12.</strong> Add the rule that lets apps in: <code>tools/inject-endurance.sh backups/FOLDER/magisk-patched-boot.img</code>
+You should see <code>overlay.d/init.endurance.rc</code> in the list, and 25165824 bytes.</p>
+<p class="step"><strong>13.</strong> Write it to the phone: <code>tools/flash-boot-from-recovery.sh backups/FOLDER/magisk-patched-boot-endurance.img</code>
+You should see <code>VERIFIED</code>. If it says <code>MISMATCH</code>, don't restart. Run it again.</p>
+<p class="step"><strong>14.</strong> Start the phone: <code>adb reboot</code></p>
+<p class="step"><strong>15.</strong> Do step 18 of route A. Then install Magisk with <code>adb install vendor/Magisk-v30.7.apk</code>, open it, and let it restart the phone.</p>
+<p class="step"><strong>16.</strong> Do steps 20 and 21 of route A.</p>
+
+<h2>If it doesn't start</h2>
+<p><strong>It hangs at the logo or keeps restarting.</strong> Restart it once more first. Then open fastboot as in step 12 and put your own boot back:</p>
+<pre tabindex="0"><code>fastboot flash boot boot.img
+fastboot reboot</code></pre>
+<p>That's the copy from step 13, not a download. The phone then starts as before, and refuses apps again. This worked for several people.</p>
+<p><strong>Fastboot stops answering.</strong> Take the battery out for 10 seconds and start again.</p>
+<p><strong>There's no logo at all.</strong> I can't help you there, and I don't know of a safe repair. Don't try commands from forums with a tool called mtkclient. One wrong one finished off a phone that might have been saved.</p>
+
+<h2>Leave these alone</h2>
+<ul class="plain">
+<li><code>fastboot flashing lock</code></li>
+<li><code>/vendor/bin/write_protect 0</code>. It takes away the protection of the parts the phone needs to start. You don't need it.</li>
+<li>Whole firmware from another phone, even another Flip 2. People lost service that way, or the phone.</li>
+<li>Magisk's own update button.</li>
+</ul>
+
+<h2>Whose work this is</h2>
+<p>Not mine. I only wrote it down.</p>
+<ul class="plain">
+<li><a href="https://github.com/neutronscott/flip2">neutronscott</a> made the boot images, the recovery and the fastboot tools, and wrote <a href="https://github.com/neutronscott/flip2/wiki">the wiki</a> that nearly everything here comes from. He has died since. A lot of these phones still work because of what he made.</li>
+<li><a href="https://github.com/jackharvest/tcl-flip-macos-unlock">jackharvest</a> worked out route B, the checks, and why the copies come where they do.</li>
+<li><a href="https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl/84">Apps4Flip's admin</a> found what lets apps in. Biden2020prez and EnriqueMcquade got Magisk into the boot image, and darth found the way through fastboot. They're all in <a href="https://forums.apps4flip.com/d/596-alcatel-tcl-flip-2-t408dl">the same thread</a>.</li>
+<li><a href="https://gist.github.com/plugnburn/b3b0bcfd926c48ec5373bea84ce59337">plugnburn</a> wrote the first fastboot script, and lionscribe got it going on Windows.</li>
+<li><a href="https://github.com/neutronscott/flip2/issues/28">bibikalka1</a> copied the KEFS image and tested the result. nospamboz showed that you can copy first and flash after.</li>
+<li><a href="https://github.com/neutronscott/flip2/issues/54">tctlrd</a> found the SVN trick for USB debugging.</li>
+<li><a href="https://github.com/Merisiel0/Root-Canadian-TCL-Flip-2">merisiel0</a>, <a href="https://dietdroid.com/2025/06/18/tcl-flip-2-debugging-root-apk-installation/">dietdroid</a> and <a href="https://github.com/C7CodingDev/TCL-FLIP-2-GUIDE">c7codingdev</a> wrote guides I compared this with.</li>
+<li><a href="https://github.com/topjohnwu/Magisk">topjohnwu</a> makes Magisk.</li>
+</ul>
+<p>Checked on 26 December 2026. If you try this, tell me how it went, also if it went badly.</p>
+</article>
+</main>
+</div>
+<nav class="softkeys" aria-label="go on">
+<a class="soft soft-left menu-open" id="menu-open" href="#menu">menu</a>
+<a class="soft soft-centre" id="action" href="get.html#root">get it</a>
+<a class="soft soft-right" href="./" aria-label="next: start">start</a>
+</nav>
+</body>
+</html>
