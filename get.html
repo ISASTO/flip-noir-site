@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=a4a7609326">
-<link rel="stylesheet" href="phone.css?v=a4a7609326">
-<script type="module" src="menu.js?v=a4a7609326"></script>
+<link rel="stylesheet" href="site.css?v=aa5788ca19">
+<link rel="stylesheet" href="phone.css?v=aa5788ca19">
+<script type="module" src="menu.js?v=aa5788ca19"></script>
 </head>
 <body class="get">
 <a class="skip" href="#main">skip to the page</a>
@@ -41,19 +41,19 @@
 <li>A TCL Flip 2 that lets you install apps. A new one doesn't, and <a href="#root">that's the hard part right now</a>. A Dumbphone 2 from dumb.co does, because it comes already rooted. Mine is the 4058G with Android 11.</li>
 <li>A USB cable that carries data. Some only charge.</li>
 <li>A computer with Windows 10 or 11. Mac and Linux are being worked on.</li>
-<li>Some time. Most of it goes to Google, if you want Google calendars or Drive backups.</li>
+<li>An evening. Most of it goes to Google, if you want Google calendars or Drive backups.</li>
 </ul>
 </section>
 
 <section class="block">
 <h2>setting it up</h2>
-<p class="text">Flip Noir comes with a program for your computer that does the work and tells you what to press. This is what happens:</p>
+<p class="text">Save what matters elsewhere first. <a href="unlock.html">Unlocking (rooting)</a> the phone to install apps wipes it. If you need emergency calls, keep your old phone app.</p>
 <ol class="steps">
 <li><h3>open the program</h3>It checks what's missing. The first time that's Google's platform tools, a free download it needs to talk to the phone.</li>
 <li><h3>let the phone talk to your computer</h3>On the phone, open settings, about phone, software information. Go down to SVN and press the left soft key eight times. Go back to about phone, open developer options and turn on USB debugging. The program shows every key.</li>
 <li><h3>plug it in</h3>The phone asks whether it may trust this computer. Tick "always allow" and choose allow.</li>
-<li><h3>press install</h3>The apps go onto the phone, and Flip Noir becomes your home screen, phone app, text app and keyboard. Before it changes any of them, it writes down what was there.</li>
-<li><h3>add your accounts, or don't</h3>A calendar, or a Google key for Gem. The program sends them over the cable, so you don't type a long key on a keypad. 2FA codes you scan on the phone itself. Google calendars and Drive backups take the longest, because you set up a project of your own at Google. The program goes through it with you.</li>
+<li><h3>install the apps</h3>In “set up”, choose your apps and install them. In “system”, choose what to turn on. “keyboard” comes next.</li>
+<li><h3>add your accounts, or don't</h3>Send a calendar link or a key for Gem over the cable. Add codes in 2FA on the phone. For Google calendars or Drive backups, choose “Google” in “accounts”. It walks you through making a project.</li>
 </ol>
 </section>
 
@@ -66,10 +66,10 @@
 <h3>is there another way?</h3>
 <p class="text">I looked for an easier way. The phone's own software does have a switch for this, but there's a second lock behind it that the switch doesn't open. At least that's how it is on the version I have.</p>
 <h3>once apps can be installed</h3>
-<p class="text">The apps, the lock screen and the outer screen don't need root themselves. So far that's only been tested on an emulator.</p>
+<p class="text">I've only tried running without root on an emulator. If your PIN is longer than four digits, keep Android's lock screen.</p>
 <p class="text">Some things do need root, with Magisk:</p>
 <ul class="plain">
-<li>Bluetooth music that doesn't break up when the Wi-Fi gets weak. I'm still testing that one.</li>
+<li>Bluetooth music that doesn't break up when the Wi-Fi gets weak.</li>
 <li>The side button that lights up the outer screen while the phone is closed.</li>
 <li>A better mouse for Musicolet. There's a simpler one without root.</li>
 <li>A power menu that matches, and no second volume box from TCL.</li>
@@ -83,7 +83,6 @@ adb reboot</code></pre>
 <section class="block">
 <h2>going back</h2>
 <p class="text">Android stays underneath, and your texts, contacts and photos stay where they are. In the program, "put my old setup back" gives you your old home screen, phone app, text app and keyboard again. Use the same computer, because that's where the old setup is written down. The Flip Noir apps stay on the phone until you uninstall them.</p>
-<p class="text">Make a backup first anyway.</p>
 </section>
 
 <section class="block">

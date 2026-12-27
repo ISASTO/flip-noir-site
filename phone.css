@@ -22,6 +22,12 @@
 .shell { user-select: none; }
 /* The recorded pictures: one picture dot for one dot of the phone. */
 .sharp .screen { image-rendering: pixelated; }
+.standby .screen { visibility: hidden; }
+.volume .face-open::after {
+  content: "volume +"; position: absolute; top: 56%; right: 0; background: #fff; color: #000;
+  padding: 5px 9px; border-radius: 8px; font-weight: 700;
+}
+.split-text .facts dd { overflow-wrap: anywhere; }
 .key { position: absolute; }
 .key-light {
   position: absolute; inset: 0; background-image: url("phone-lit.webp"); background-repeat: no-repeat; opacity: 0;
