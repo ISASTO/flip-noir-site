@@ -1,10 +1,10 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
-import {BODY} from "./body.js?v=aa5788ca19";
-import {corners, prepareFold} from "./fold.js?v=aa5788ca19";
-import {SCREENS} from "./screens.js?v=aa5788ca19";
+import {BODY} from "./body.js?v=6dac39c513";
+import {corners, prepareFold} from "./fold.js?v=6dac39c513";
+import {SCREENS} from "./screens.js?v=6dac39c513";
 
-const here = (file) => new URL(file + "?v=aa5788ca19", import.meta.url).href;
+const here = (file) => new URL(file + "?v=6dac39c513", import.meta.url).href;
 const OUTER = SCREENS.outerSize;
 const FOLD_TIME = 900;
 const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end
@@ -44,11 +44,15 @@ function key(id) {
 // ---- the pictures ----
 
 const sheets = new Map(); // two for the inner screen and one for the outer
+const loaded = new Map(); // those that are here, to be painted from at once
 
 function sheet(file) {
   if (!sheets.has(file)) sheets.set(file, new Promise((done) => {
     const image = new Image();
-    image.addEventListener("load", () => done(image));
+    image.addEventListener("load", () => {
+      loaded.set(file, image);
+      done(image);
+    });
     image.addEventListener("error", () => {
       sheets.delete(file); // asked for again the next time
       done(null);
@@ -58,10 +62,26 @@ function sheet(file) {
   return sheets.get(file);
 }
 
-async function paint(canvas, file, index, columns, [width, height]) {
+/**
+ * Paints one picture of a sheet, at once if the sheet is here: a canvas that just got another size is empty, and the folding
+ * phone would copy it empty, which shows as one black frame. `after` runs when it is painted.
+ */
+function paint(canvas, file, index, columns, size, after) {
   canvas.dataset.picture = file + index;
-  const image = await sheet(file);
-  if (!image || canvas.dataset.picture !== file + index) return; // another one was asked for meanwhile
+  const image = loaded.get(file);
+  if (image) {
+    stamp(canvas, image, index, columns, size);
+    after();
+    return Promise.resolve();
+  }
+  return sheet(file).then((late) => {
+    if (!late || canvas.dataset.picture !== file + index) return; // another one was asked for meanwhile
+    stamp(canvas, late, index, columns, size);
+    after();
+  });
+}
+
+function stamp(canvas, image, index, columns, [width, height]) {
   const pen = canvas.getContext("2d");
   pen.imageSmoothingEnabled = false;
   pen.drawImage(image, (index % columns) * width, Math.floor(index / columns) * height, width, height,
@@ -161,10 +181,11 @@ export function createPhone() {
 
   const node = (id) => open.querySelector(`.key[data-key="${id}"]`);
 
-  async function draw() {
-    await paint(screen, sheetOf(picture), picture % SCREENS.sheet, SCREENS.columns, SCREENS.size);
-    if (pointer) arrow();
-    stale.inner = true;
+  function draw() {
+    return paint(screen, sheetOf(picture), picture % SCREENS.sheet, SCREENS.columns, SCREENS.size, () => {
+      if (pointer) arrow();
+      stale.inner = true;
+    });
   }
 
   /** The mouse pointer, as the phone draws it: black with a white edge. */
@@ -194,9 +215,10 @@ export function createPhone() {
     paintOuter();
   }
 
-  async function paintOuter() {
-    await paint(outer, "screens-outer.webp", SCREENS.outer[outside], 99, OUTER);
-    stale.outer = true;
+  function paintOuter() {
+    return paint(outer, "screens-outer.webp", SCREENS.outer[outside], 99, OUTER, () => {
+      stale.outer = true;
+    });
   }
 
   /** The part that has to be seen, from top to bottom: the screen, the upper keys and those that are talked about. */

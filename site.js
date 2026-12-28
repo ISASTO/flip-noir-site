@@ -1,7 +1,7 @@
 // The phone on the start page and the learn page. Everything on this site can be read without scripts.
-import {createPhone, prepareFold} from "./phone.js?v=aa5788ca19";
-import {PICTURES} from "./pictures.js?v=aa5788ca19";
-import {SCREENS} from "./screens.js?v=aa5788ca19";
+import {createPhone, prepareFold} from "./phone.js?v=6dac39c513";
+import {PICTURES} from "./pictures.js?v=6dac39c513";
+import {SCREENS} from "./screens.js?v=6dac39c513";
 
 Object.assign(SCREENS.names, PICTURES);
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
