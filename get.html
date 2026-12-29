@@ -40,7 +40,7 @@
 <ul class="plain">
 <li>A TCL Flip 2 that lets you install apps. A new one doesn't, and <a href="#root">that's the hard part right now</a>. A Dumbphone 2 from dumb.co does, because it comes already rooted. Mine is the 4058G with Android 11.</li>
 <li>A USB cable that carries data. Some only charge.</li>
-<li>A computer with Windows 10 or 11. The Mac and Linux versions pass the same tests, but nobody has tried them with a real phone yet.</li>
+<li>A computer with Windows 10 or 11. There are Mac and Linux versions that pass the same tests, but nobody has tried them with a real phone yet, so the first release is only for Windows.</li>
 <li>Some time to set it all up.</li>
 </ul>
 </section>
@@ -59,7 +59,7 @@
 
 <section class="block" id="root">
 <h2>a new Flip 2 refuses apps</h2>
-<p class="text">TCL changed Android so that it turns down every app that isn't one of its own. The only way around that I know of is to unlock and root the phone, and unlocking erases everything on it.</p>
+<p class="text">TCL changed Android so that it turns down every app that isn't one of its own. The program can try a switch that TCL built in, and that erases nothing, but it can't help on the software my phone has. The only other way I know of is to unlock and root the phone, and unlocking erases everything on it.</p>
 <p class="text"><a href="unlock.html">Unlocking (rooting) a Flip 2</a> erases the phone, and I haven't tried it on a new one myself yet. I'm getting one to try this on.</p>
 <h3>a Dumbphone 2 comes already rooted</h3>
 <p class="text"><strong>If you have a Dumbphone 2 from dumb.co, skip the unlocking (rooting).</strong> It's a TCL Flip 2 with that part already done. It's what I started with and built all of this on, and it's much safer than unlocking a new one yourself. The catch is their plan: according to dumb.co you have to pay for at least four months before you can cancel. Flip Noir takes the place of their software, so don't expect what comes with their plan to keep working. I'm not connected to them.</p>
@@ -71,7 +71,7 @@
 <li>The side button that lights up the outer screen while the phone is closed.</li>
 <li>A better mouse for Musicolet. There's a simpler one without root.</li>
 <li>A power menu and system messages that match, and no second volume box from TCL.</li>
-<li>The private part of a full backup, which is texts, app data and Wi-Fi. The Backup app on the phone saves texts without root. Putting a full backup back on a phone isn't finished yet.</li>
+<li>The private part of a full backup, which is texts, app data and Wi-Fi. The Backup app on the phone saves texts without root. Putting a full backup back on a phone has worked between two emulators, but I haven't tried it on a second real phone yet.</li>
 </ul>
 <p class="text">This is only here as a precaution, because it hasn't happened in my testing: if one of these ever stops the keys from working, the phone isn't lost and you don't have to erase it. Plug it into the computer you set it up with, run these two lines where adb is, and the mouse stays off. For the power menu, write openflip_power instead of openflip_mouse.</p>
 <pre tabindex="0"><code>adb shell "su -c 'touch /data/adb/modules/openflip_mouse/disable'"

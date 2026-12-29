@@ -79,7 +79,7 @@
 </ol>
 
 <h2>Route A: T408DL</h2>
-<p>You need a Windows or Linux computer, a USB cable that carries data, and an evening. The evening is my guess. If the cable or a port gives trouble, try a USB 2 port. Several people had problems with USB 3.</p>
+<p>You need a Windows or Linux computer, a USB cable that carries data, and plenty of time. If the cable or a port gives trouble, try a USB 2 port. Several people had problems with USB 3.</p>
 <p>On Windows, use Command Prompt, not PowerShell. PowerShell can damage the copies.</p>
 
 <h3>Get ready</h3>
@@ -89,8 +89,8 @@ Plug the phone in, choose file transfer, and copy your photos and music. Write d
 <p class="step"><strong>2. Charge the phone.</strong><br>
 All the way.</p>
 <p class="step"><strong>3. Turn on USB debugging.</strong><br>
-Settings, about phone, software information. Go down to SVN and press the left soft key eight times. Go back to about phone, open developer options and turn on USB debugging. If that does nothing, dial <code>*#*#33284#*#*</code>.
-You should see: USB debugging is on.
+Settings, about phone, software information. Go down to SVN and press the left soft key eight times. That's the key at the very top left of the keypad, not left on the directional pad. Go back to about phone, open developer options and turn on USB debugging. If that does nothing, dial <code>*#*#33284#*#*</code>.
+You should see "USB debugging is on".
 If neither works, stop here. You need it again later, and it won't get easier.</p>
 <p class="step"><strong>4. Make a folder for the files.</strong><br>
 Call it <code>flip</code>. Everything goes in there.</p>
@@ -104,7 +104,7 @@ Fastboot is the mode in which the phone takes new software.</p>
 </ul>
 <p class="step"><strong>7. Windows only: install the driver.</strong><br>
 It's <a href="https://scottn.us/downloads/mtkdrivers.exe">mtkdrivers.exe</a>. Then restart the computer.
-I have to be honest about this one: the site's certificate has expired, and nobody published a checksum. So you can't check that you got the right file. If that bothers you, use Linux. It doesn't need the driver.</p>
+The site's certificate has expired, and nobody published a checksum. So you can't check that you got the right file. If that bothers you, use Linux. It doesn't need the driver.</p>
 <p class="step"><strong>8. Get the three files for the phone.</strong></p>
 <table>
 <thead><tr><th>File</th><th>From</th></tr></thead>
@@ -127,7 +127,7 @@ Open Command Prompt or a terminal in the <code>flip</code> folder.</p>
 neutron.img for KEFS    31237917ef51fa6e7ee588da1cfc84bb378859de2d49681fdd4f84290841d3c1
 neutron.img for KEEZ    49c364368c055e79d0892d9a04e1a7885a4f84cdb669fe41fac9d1b7d4f55d1a
 Magisk-v27.0.apk        f511bd33d3242911d05b0939f910a3133ef2ba0e0ff1e098128f9f3cd0c16610</code></pre>
-<p>One letter different: delete the file and don't go on. The first number is from jackharvest, and I got the same. The others I made from the downloads myself.</p>
+<p>If any of the checksums don't match, delete the file and don't go on. The first number is from jackharvest, and I got the same. The others I made from the downloads myself.</p>
 <p class="step"><strong>10. Check the phone once more.</strong><br>
 Plug it in, allow the computer on the phone, and type:</p>
 <pre tabindex="0"><code>adb shell getprop ro.build.fingerprint</code></pre>
@@ -183,13 +183,13 @@ adb exec-out "su -c 'busybox stty raw; busybox dd if=/dev/block/by-name/vbmeta 2
 <li>Linux: <code>grep -c -a BKEFS boot.img</code></li>
 </ul>
 <p>For KEEZ, write <code>BKEEZ</code>.
-You should see the file's name on Windows, or a number that isn't 0 on Linux. Nothing, or 0: stop. The image you downloaded isn't for this phone.</p>
+You should see the file's name on Windows, or a number that isn't 0 on Linux. If you see nothing or 0, STOP, the image you downloaded isn't for this phone.</p>
 <p class="step"><strong>15. Put a second copy of the files somewhere private.</strong><br>
 A USB stick in a drawer is fine. <code>boot.img</code> is your only way back. <strong>Without it, don't go on.</strong></p>
 
 <h3>Let apps in</h3>
 <p class="step"><strong>16. Open fastboot again.</strong><br>
-Take the battery out, put it back in, and do step 12 again. The phone can't get there by itself.</p>
+Take the battery out, put it back in, and repeat step 12 to open fastboot once again.</p>
 <p class="step"><strong>17. Flash the boot image.</strong></p>
 <pre tabindex="0"><code>fastboot flash boot neutron.img
 fastboot reboot</code></pre>
@@ -201,22 +201,22 @@ As in step 3. The phone forgot it. Plug it in and allow the computer.</p>
 Magisk decides who may be root on the phone.</p>
 <pre tabindex="0"><code>adb install Magisk-v27.0.apk</code></pre>
 <p>You should see <code>Success</code>. If it says <code>INSUFFICIENT_STORAGE</code>, the phone isn't full. It's TCL's block. Restart the phone and try again. That's a known hiccup.</p>
-<p>Then dial <code>*#*#217703#*#*</code>, choose Magisk, and allow what it asks. The phone restarts. Magisk may offer to update itself. Say no. That fails on this phone.</p>
+<p>Then dial <code>*#*#217703#*#*</code>, choose Magisk, and allow what it asks. The phone restarts. Magisk may offer to update itself. Say no. If it tries to update itself, it breaks stuff.</p>
 <p class="step"><strong>20. Turn off TCL's updater.</strong><br>
-First look for it. When the phone asks about root, allow it. You have 10 seconds.</p>
+First look for it. After the first command, the phone asks whether to allow root. You have 10 seconds to choose allow. After that the question goes away and the answer counts as no.</p>
 <pre tabindex="0"><code>adb shell su -c id
 adb shell "pm list packages | grep fota"</code></pre>
 <p>You should see <code>uid=0(root)</code>, then <code>package:com.tcl.fota.system</code>. Turn it off:</p>
 <pre tabindex="0"><code>adb shell "su -c 'pm disable-user --user 0 com.tcl.fota.system'"</code></pre>
 <p>You should see that its new state is <code>disabled-user</code>.</p>
-<p>That name comes from a 4058G. If your phone doesn't list it, I don't know what it's called there. Then don't accept an update, whatever the phone says.</p>
+<p><code>com.tcl.fota.system</code> is what the updater is called on a 4058G. On your phone it may have another name. If the list is empty or shows something else, don't guess and leave it on. TCL can then still offer you updates, so always say no to them. An update can stop the phone from working.</p>
 <p>If root is denied at once without a question, you missed the 10 seconds. Open Magisk, go to Superuser, and turn on <code>com.android.shell</code>.</p>
 <p class="step"><strong>21. Put the SIM back.</strong><br>
 Make a call, send a text, and open something that needs mobile data.</p>
 <p>That's it. If Magisk installed in step 19, other apps will too.</p>
 
 <h2>Route B: 4058G on UPCI, with a Mac</h2>
-<p>This doesn't use a ready-made image. It takes your phone's own one and changes it. It's <a href="https://github.com/jackharvest/tcl-flip-macos-unlock">jackharvest's</a> work, and it was done on one phone. Don't run the scripts on Linux. There, the one that makes the copies deletes them again.</p>
+<p>This doesn't use a ready-made image. It takes your phone's own image and changes it. It's <a href="https://github.com/jackharvest/tcl-flip-macos-unlock">jackharvest's</a> work, and as far as I can tell, it's only ever been done on his phone. Use a Mac, not Linux. On Linux, the script that copies your phone's own parts deletes the copies again, and without them you can't go back.</p>
 <p class="step"><strong>1.</strong> Do steps 1 to 4 and step 11 of route A.</p>
 <p class="step"><strong>2.</strong> Get the tools. You need <a href="https://brew.sh">Homebrew</a>.</p>
 <pre tabindex="0"><code>brew install --cask android-platform-tools
@@ -227,13 +227,13 @@ python3.13 -m venv .venv
 .venv/bin/python -m pip install pyserial</code></pre>
 <p>Stay in this folder. The two <code>.venv</code> lines are mine, not jackharvest's.</p>
 <p class="step"><strong>3.</strong> Check the phone: <code>adb shell getprop ro.build.fingerprint</code>
-You should see <code>4058G</code> and <code>UPCI</code>. Anything else: stop.</p>
+You should see <code>4058G</code> and <code>UPCI</code>. If you see anything else, stop.</p>
 <p class="step"><strong>4.</strong> Download <a href="http://scottn.us/downloads/recovery2.img">http://scottn.us/downloads/recovery2.img</a> into this folder and check it with <code>shasum -a 256 recovery2.img</code>. The right number is in step 9 of route A.</p>
 <p class="step"><strong>5.</strong> Get Magisk's parts: <code>tools/setup-magisk.sh</code>
 You should see <code>OK</code> in every line.</p>
-<p class="step"><strong>6.</strong> Open fastboot. Phone off, battery in, cable out:</p>
+<p class="step"><strong>6.</strong> Open fastboot. Turn the phone completely off, leave the battery in, and make sure there's no cable plugged in. Then run:</p>
 <pre tabindex="0"><code>.venv/bin/python tools/bootseq.py FASTBOOT</code></pre>
-<p>Plug the phone in. You should see <code>ACCEPTED</code>, and <code>=&gt; FASTBOOT mode</code> on the phone.</p>
+<p>Plug the phone into your computer. You should see <code>ACCEPTED</code>, and <code>=&gt; FASTBOOT mode</code> on the phone.</p>
 <p class="step"><strong>7.</strong> Do 13a, 13b and 13c of route A. <strong>13a erases the phone.</strong></p>
 <p class="step"><strong>8.</strong> Make the copies: <code>tools/dump-from-recovery.sh</code>
 It names the new folder under <code>backups</code>. No line should say <code>failed</code> or <code>EMPTY</code>.</p>
@@ -259,7 +259,7 @@ You should see <code>VERIFIED</code>. If it says <code>MISMATCH</code>, don't re
 fastboot reboot</code></pre>
 <p>That's the copy from step 13, not a download. The phone then starts as before, and refuses apps again. This worked for several people.</p>
 <p><strong>Fastboot stops answering.</strong> Take the battery out for 10 seconds and start again.</p>
-<p><strong>There's no logo at all.</strong> I can't help you there, and I don't know of a safe repair. Don't try commands from forums with a tool called mtkclient. One wrong one finished off a phone that might have been saved.</p>
+<p><strong>There's no logo at all.</strong> I can't help you there, and I don't know of a safe repair. Don't try commands from forums with a tool called mtkclient. One wrong one finished off a phone that might otherwise have been possible to save.</p>
 
 <h2>Leave these alone</h2>
 <ul class="plain">
@@ -281,7 +281,7 @@ fastboot reboot</code></pre>
 <li><a href="https://github.com/Merisiel0/Root-Canadian-TCL-Flip-2">merisiel0</a>, <a href="https://dietdroid.com/2025/06/18/tcl-flip-2-debugging-root-apk-installation/">dietdroid</a> and <a href="https://github.com/C7CodingDev/TCL-FLIP-2-GUIDE">c7codingdev</a> wrote guides I compared this with.</li>
 <li><a href="https://github.com/topjohnwu/Magisk">topjohnwu</a> makes Magisk.</li>
 </ul>
-<p>Checked on 26 December 2026. If you try this, tell me how it went, also if it went badly.</p>
+<p>Checked on 29 December 2026. If you try this, tell me how it went, also if it went badly.</p>
 </article>
 </main>
 </div>
