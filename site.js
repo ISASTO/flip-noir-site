@@ -1,11 +1,11 @@
 // The phone on the start page and the learn page. Everything on this site can be read without scripts.
-import {createPhone, prepareFold} from "./phone.js?v=5bda899975";
-import {CLOCK} from "./clock.js?v=5bda899975";
-import {BARE, PICTURES} from "./pictures.js?v=5bda899975";
-import {SCREENS} from "./screens.js?v=5bda899975";
+import {createPhone, prepareFold} from "./phone.js?v=7167744081";
+import {CLOCK} from "./clock.js?v=7167744081";
+import {INSIDE, PICTURES} from "./pictures.js?v=7167744081";
+import {SCREENS} from "./screens.js?v=7167744081";
 
 Object.assign(SCREENS.names, PICTURES);
-CLOCK.bare.push(...BARE); // the site's own pictures without a clock at the top
+Object.assign(CLOCK.inside, INSIDE); // the times inside the site's own pictures
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const small = matchMedia("(max-width: 760px)");

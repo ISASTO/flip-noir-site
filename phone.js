@@ -1,11 +1,11 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
-import {BODY} from "./body.js?v=5bda899975";
-import {corners, prepareFold} from "./fold.js?v=5bda899975";
-import {CLOCK, clockTexts, paintClock} from "./clock.js?v=5bda899975";
-import {SCREENS} from "./screens.js?v=5bda899975";
+import {BODY} from "./body.js?v=7167744081";
+import {corners, prepareFold} from "./fold.js?v=7167744081";
+import {CLOCK, clockTexts, paintClock} from "./clock.js?v=7167744081";
+import {SCREENS} from "./screens.js?v=7167744081";
 
-const here = (file) => new URL(file + "?v=5bda899975", import.meta.url).href;
+const here = (file) => new URL(file + "?v=7167744081", import.meta.url).href;
 const OUTER = SCREENS.outerSize;
 const FOLD_TIME = 900;
 const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end
@@ -210,7 +210,7 @@ export function createPhone() {
 
   function draw() {
     return paint(screen, sheetOf(picture), picture % SCREENS.sheet, SCREENS.columns, SCREENS.size, () => {
-      const parts = [...CLOCK.bare.includes(picture) ? [] : ["bar"], ...CLOCK.large.includes(picture) ? ["home"] : []];
+      const parts = [...CLOCK.bare.includes(picture) ? [] : ["bar"], ...CLOCK.large.includes(picture) ? ["home"] : [], ...CLOCK.inside[picture] || []];
       paintClock(screen, parts, SCREENS.size[0], clockTexts(new Date()));
       if (pointer) arrow();
       stale.inner = true;
