@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=6b507fa26f">
-<link rel="stylesheet" href="phone.css?v=6b507fa26f">
-<script type="module" src="menu.js?v=6b507fa26f"></script>
+<link rel="stylesheet" href="site.css?v=5bda899975">
+<link rel="stylesheet" href="phone.css?v=5bda899975">
+<script type="module" src="menu.js?v=5bda899975"></script>
 </head>
 <body class="questions">
 <a class="skip" href="#main">skip to the page</a>
@@ -39,14 +39,17 @@
 <section class="question"><h2>How's the battery?</h2>
 <p>Great, in my use. It lasts longer than with the software that was on my phone before, probably because much less runs in the background. I haven't measured the two side by side.</p></section>
 
+<section class="question"><h2>Does Android on it still get updates?</h2>
+<p>Not that I've seen. My phone has Android 11 with the security updates up to September 2021, and Flip Noir can't change that. Keep that in mind before you put anything important on it.</p></section>
+
 <section class="question"><h2>Will I lose my texts and contacts?</h2>
 <p>Save both first. Unlocking (rooting) the phone to install apps erases them. Switching apps afterwards leaves them alone.</p></section>
 
 <section class="question"><h2>Do I need root?</h2>
 <p>Probably. Root gives full access to Android. A new Flip 2 blocks outside apps. Once installed, most work without root. <a href="get.html#root">Here's what needs it.</a></p></section>
 
-<section class="question"><h2>Can I put Spotify or WhatsApp on it?</h2>
-<p>A new Flip 2 refuses those too, even over the cable. Neither comes with Flip Noir. I'd like to try both. No promises.</p></section>
+<section class="question"><h2>Can I put Spotify, YouTube Music or WhatsApp on it?</h2>
+<p>Once your phone accepts outside apps, yes. The setup program can put WhatsApp and Signal on it, straight from their makers. Spotify doesn't offer its app as a file, so the program tells you what to look for and checks the file before it installs it. They were made for touch screens, so some things need the mouse pointer, and messages can come late. For YouTube Music there's an app of my own that works with the keys. Without Premium it stops when you close the phone.</p></section>
 
 <section class="question"><h2>Isn't Gem just another AI thing?</h2>
 <p>It's there so that the phone doesn't need a browser. You ask, and you get a few sentences. If you don't want it, don't add a key. Without one it doesn't answer.</p></section>
@@ -55,7 +58,7 @@
 <p>Nothing comes to me. There is no Flip Noir server and no Flip Noir account. The apps ask these services directly. Weather, calendars and backups also do it in the background:</p>
 <dl class="facts">
 <div><dt>weather</dt><dd>Open-Meteo gets the place you want the weather for.</dd></div>
-<div><dt>maps</dt><dd>OpenStreetMap's servers get what you search for and the part of the map you look at. Directions come from OSRM, which gets the start and the end.</dd></div>
+<div><dt>maps</dt><dd>OpenStreetMap's server gets what you search for. OpenFreeMap gets the part of the map you look at. Directions come from OSRM, which gets the start and the end. If you add a TomTom key for traffic, TomTom gets them instead.</dd></div>
 <div><dt>Gem</dt><dd>Google gets your questions, under your own key, and your rough location if you allow it. With a free key Google may use what you ask to improve its products, so don't ask anything private. If you add web search, Tavily gets the searches. If you ask for a score, the answer comes from ESPN.</dd></div>
 <div><dt>calendar</dt><dd>Google, or whoever hosts the calendar link you added.</dd></div>
 <div><dt>rides</dt><dd>Tremp gets the texts that you send it.</dd></div>
