@@ -1,10 +1,11 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
-import {BODY} from "./body.js?v=2dc5f11690";
-import {corners, prepareFold} from "./fold.js?v=2dc5f11690";
-import {SCREENS} from "./screens.js?v=2dc5f11690";
+import {BODY} from "./body.js?v=6b507fa26f";
+import {corners, prepareFold} from "./fold.js?v=6b507fa26f";
+import {CLOCK, clockTexts, paintClock} from "./clock.js?v=6b507fa26f";
+import {SCREENS} from "./screens.js?v=6b507fa26f";
 
-const here = (file) => new URL(file + "?v=2dc5f11690", import.meta.url).href;
+const here = (file) => new URL(file + "?v=6b507fa26f", import.meta.url).href;
 const OUTER = SCREENS.outerSize;
 const FOLD_TIME = 900;
 const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end
@@ -209,6 +210,8 @@ export function createPhone() {
 
   function draw() {
     return paint(screen, sheetOf(picture), picture % SCREENS.sheet, SCREENS.columns, SCREENS.size, () => {
+      const parts = [...CLOCK.bare.includes(picture) ? [] : ["bar"], ...CLOCK.large.includes(picture) ? ["home"] : []];
+      paintClock(screen, parts, SCREENS.size[0], clockTexts(new Date()));
       if (pointer) arrow();
       stale.inner = true;
     });
@@ -243,8 +246,23 @@ export function createPhone() {
 
   function paintOuter() {
     return paint(outer, "screens-outer.webp", SCREENS.outer[outside], 99, OUTER, () => {
+      paintClock(outer, {outer: ["outer"], "outer-music": ["music"]}[outside] || [], OUTER[0], clockTexts(new Date()));
       stale.outer = true;
     });
+  }
+
+  /** The clocks go on with every minute, for as long as the phone is on the page. */
+  let ticking = 0;
+  function tick() {
+    ticking = setTimeout(() => {
+      if (!fit.isConnected) {
+        ticking = 0;
+        return;
+      }
+      draw();
+      paintOuter();
+      tick();
+    }, 60050 - Date.now() % 60000);
   }
 
   /** The part that has to be seen, from top to bottom: the screen, the upper keys and those that are talked about. */
@@ -416,6 +434,7 @@ export function createPhone() {
       const shut = name in SCREENS.outer;
       const turns = shut !== closed;
       const first = !begun;
+      if (!ticking) tick();
       begun = true;
       closed = shut;
       pace = time;
