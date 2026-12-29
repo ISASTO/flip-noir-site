@@ -1,10 +1,10 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
-import {BODY} from "./body.js?v=6dac39c513";
-import {corners, prepareFold} from "./fold.js?v=6dac39c513";
-import {SCREENS} from "./screens.js?v=6dac39c513";
+import {BODY} from "./body.js?v=413fb04db6";
+import {corners, prepareFold} from "./fold.js?v=413fb04db6";
+import {SCREENS} from "./screens.js?v=413fb04db6";
 
-const here = (file) => new URL(file + "?v=6dac39c513", import.meta.url).href;
+const here = (file) => new URL(file + "?v=413fb04db6", import.meta.url).href;
 const OUTER = SCREENS.outerSize;
 const FOLD_TIME = 900;
 const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end
@@ -140,6 +140,32 @@ function glide(from, speed, goal) {
   return (t) => [from + t * (v + t * t * (a + t * (b + t * c))), v + t * t * (3 * a + t * (4 * b + t * 5 * c))];
 }
 
+// The whole phone is over a thousand pixels tall. Where it fits, all of it shows, as large as there is room for. In a lower
+// window it reaches past the edge, and moves to the keys that matter. One phone pixel is a whole number of the computer's
+// pixels unless that would leave much of the room empty; with two and more to a pixel the difference cannot be seen.
+// The website also puts this function into its pages, for the picture that is there before this script (site/build.py):
+// it may use nothing from outside.
+function resting(fit, [width, height], [from, to], moved) {
+  const room = [fit.clientWidth, fit.clientHeight];
+  if (!(room[0] > 0 && room[1] > 0)) return null;
+  const screenDots = window.devicePixelRatio || 1;
+  const dots = screenDots * (fit.currentCSSZoom || 1); // the computer's pixels to one of the page's
+  const all = Math.min(room[0] / width, room[1] / height) * dots;
+  const most = all >= 1 ? all : Math.min(room[0] / width, room[1] / (to - from)) * dots;
+  const whole = Math.floor(most);
+  const sharp = all >= 1 ? whole / all >= (whole === 1 ? 0.7 : 0.85) : whole / screenDots >= 0.75;
+  const size = sharp ? whole : most;
+  const scale = size / dots;
+  const seen = room[1] / scale;
+  let top = (height - seen) / 2; // the whole phone, in the middle
+  if (seen < height) {
+    top = Math.min(from, Math.max(to - seen, (from + to - seen) / 2));
+    top = Math.min(height - seen, Math.max(0, moved ?? top));
+  }
+  const even = (value) => Math.round(value * dots) / dots;
+  return {x: even((room[0] - width * scale) / 2), y: even(-top * scale), scale, sharp, size, dots, top, seen, height};
+}
+
 export function createPhone() {
   const fit = el("div", "phone-fit");
   fit.setAttribute("role", "img");
@@ -228,30 +254,8 @@ export function createPhone() {
     return [BODY.open.screen[1] - ROOM, last + ROOM];
   }
 
-  // The whole phone is over a thousand pixels tall. Where it fits, all of it shows, as large as there is room for. In a lower
-  // window it reaches past the edge, and moves to the keys that matter. One phone pixel is a whole number of the computer's
-  // pixels unless that would leave much of the room empty; with two and more to a pixel the difference cannot be seen.
   function spot(shut) {
-    const [width, height] = shut ? BODY.closed.size : BODY.open.size;
-    const [from, to] = needed(shut);
-    const room = [fit.clientWidth, fit.clientHeight];
-    if (!(room[0] > 0 && room[1] > 0)) return null;
-    const screenDots = window.devicePixelRatio || 1;
-    const dots = screenDots * (fit.currentCSSZoom || 1); // the computer's pixels to one of the page's
-    const all = Math.min(room[0] / width, room[1] / height) * dots;
-    const most = all >= 1 ? all : Math.min(room[0] / width, room[1] / (to - from)) * dots;
-    const whole = Math.floor(most);
-    const sharp = all >= 1 ? whole / all >= (whole === 1 ? 0.7 : 0.85) : whole / screenDots >= 0.75;
-    const size = sharp ? whole : most;
-    const scale = size / dots;
-    const seen = room[1] / scale;
-    let top = (height - seen) / 2; // the whole phone, in the middle
-    if (seen < height) {
-      top = Math.min(from, Math.max(to - seen, (from + to - seen) / 2));
-      top = Math.min(height - seen, Math.max(0, moved ?? top));
-    }
-    const even = (value) => Math.round(value * dots) / dots;
-    return {x: even((room[0] - width * scale) / 2), y: even(-top * scale), scale, sharp, size, dots, top, seen, height};
+    return resting(fit, shut ? BODY.closed.size : BODY.open.size, needed(shut), moved);
   }
 
   /** Where the phone reaches past the window it fades out. */
@@ -337,11 +341,11 @@ export function createPhone() {
   }
 
   /** Where the picture at rest is at this moment, even while it still glides. */
-  function resting() {
-    const now = new DOMMatrix(getComputedStyle(phone).transform);
+  function now() {
+    const at = new DOMMatrix(getComputedStyle(phone).transform);
     phone.classList.remove("glide");
-    phone.style.transform = `translate(${now.e}px, ${now.f}px) scale(${now.a})`;
-    return middle({x: now.e, y: now.f, scale: now.a}, phone.classList.contains("closed") ? BODY.closed : BODY.open);
+    phone.style.transform = `translate(${at.e}px, ${at.f}px) scale(${at.a})`;
+    return middle({x: at.e, y: at.f, scale: at.a}, phone.classList.contains("closed") ? BODY.closed : BODY.open);
   }
 
   async function fold() {
@@ -355,7 +359,7 @@ export function createPhone() {
     ends = goals();
     if (!stage || !ends || !fit.isConnected) return finish();
     if (!closed) edges(spot(false)); // not only once it has arrived
-    here = moving || resting();
+    here = moving || now();
     gone = 0;
     aim();
     const from = bend;
@@ -420,9 +424,12 @@ export function createPhone() {
       else picture = SCREENS.names[name] ?? name;
       const painted = closed ? paintOuter() : draw();
       if (first) {
-        painted.catch(() => {}).then(() => {
+        // The screen and the phone around it, or neither: one of them alone looks broken.
+        const shell = (closed ? cover : open).querySelector(".shell");
+        Promise.allSettled([painted, shell.decode()]).then(() => {
           drawn = true;
           phone.classList.add("placed");
+          fit.dispatchEvent(new Event("ready"));
         });
       }
       if (description) fit.setAttribute("aria-label", description);

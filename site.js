@@ -1,7 +1,7 @@
 // The phone on the start page and the learn page. Everything on this site can be read without scripts.
-import {createPhone, prepareFold} from "./phone.js?v=6dac39c513";
-import {PICTURES} from "./pictures.js?v=6dac39c513";
-import {SCREENS} from "./screens.js?v=6dac39c513";
+import {createPhone, prepareFold} from "./phone.js?v=413fb04db6";
+import {PICTURES} from "./pictures.js?v=413fb04db6";
+import {SCREENS} from "./screens.js?v=413fb04db6";
 
 Object.assign(SCREENS.names, PICTURES);
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,6 +25,15 @@ const seen = () => document.hidden ? new Promise((done) => {
   document.addEventListener("visibilitychange", look);
 }) : undefined;
 
+/** The picture that came with the page lies over the phone until that is complete and has been drawn once. */
+function takeOver(stage, phone) {
+  const still = stage.querySelector(".still");
+  stage.append(phone.element);
+  if (!still) return;
+  phone.element.addEventListener("ready", () => requestAnimationFrame(() => requestAnimationFrame(() => still.remove())), {once: true});
+  phone.element.addEventListener("click", () => still.remove(), {once: true});
+}
+
 // ---- start: the phone shows what the part in the middle of the window talks about
 
 function startPage(stage) {
@@ -34,7 +43,7 @@ function startPage(stage) {
   addEventListener("scroll", scrolled, {passive: true});
   scrolled();
   const phone = createPhone();
-  stage.append(phone.element);
+  takeOver(stage, phone);
   const parts = [...document.querySelectorAll("[data-show]")];
   let run = null;
   const last = {outer: "outer", inner: "home"}; // what each screen showed last
@@ -202,7 +211,8 @@ function learnPage(stage, text) {
     choose((index + 1) % topics.length);
   });
   text.replaceChildren(player);
-  stage.append(phone.element);
+  if (index) stage.querySelector(".still")?.remove(); // it shows the first topic
+  takeOver(stage, phone);
   choose(index, true);
   prepareFold();
 }

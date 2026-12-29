@@ -61,3 +61,9 @@
 .k-right { clip-path: polygon(50% 49%, 100% -1%, 100% 101%, 50% 51%); }
 .k-up .key-light, .k-down .key-light, .k-left .key-light, .k-right .key-light { mask-image: radial-gradient(closest-side, transparent 68%, #000 72%); }
 
+/* The picture that comes with the page (site/build.py). */
+.still-closed .shell { left: 0px; top: 0px; width: 286px; height: 515px; }
+.still-closed .screen { left: 79px; top: 217px; width: 128px; height: 128px; }
+.still-open .shell { left: 0px; top: 0px; width: 348px; height: 1127px; }
+.still-open .screen { left: 54px; top: 112px; width: 240px; height: 320px; }
+.still { z-index: 1; pointer-events: none; }
