@@ -93,6 +93,8 @@ pre { max-width: 100%; margin: 0 0 14px; padding: 14px 16px; overflow-x: auto; b
 
 .with-phone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 38%); gap: 36px; }
 .stage { position: sticky; top: 0; height: calc(100vh / var(--zoom) - var(--keys)); margin-top: -40px; }
+/* The page ends where the phone does, so that it is never pushed up at the end. */
+@media (min-width: 761px) { .index .main, .learn .main { padding-bottom: 0; } .learn .with-phone > div:first-child { padding-bottom: 72px; } }
 .stage .phone-fit { position: absolute; inset: 14px 0 0; }
 .stage noscript img { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .shot { display: block; width: 240px; height: 320px; border-radius: 12px; outline: 1px solid var(--line); outline-offset: 3px; }
