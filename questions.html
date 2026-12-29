@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=7167744081">
-<link rel="stylesheet" href="phone.css?v=7167744081">
-<script type="module" src="menu.js?v=7167744081"></script>
+<link rel="stylesheet" href="site.css?v=192491bc2b">
+<link rel="stylesheet" href="phone.css?v=192491bc2b">
+<script type="module" src="menu.js?v=192491bc2b"></script>
 </head>
 <body class="questions">
 <a class="skip" href="#main">skip to the page</a>
@@ -43,23 +43,24 @@
 <p>Not that I've seen. My phone has Android 11 with the security updates up to September 2021, and Flip Noir can't change that. Keep that in mind before you put anything important on it.</p></section>
 
 <section class="question"><h2>Will I lose my texts and contacts?</h2>
-<p>Save both first. Unlocking (rooting) the phone to install apps erases them. Switching apps afterwards leaves them alone.</p></section>
+<p>Not if your phone is already rooted, like a Dumbphone 2. Switching to Flip Noir leaves them alone. It's the unlocking (rooting) that erases everything, so if your phone still needs that, save both first.</p></section>
 
 <section class="question"><h2>Do I need root?</h2>
 <p>Probably. Root gives full access to Android. A new Flip 2 blocks outside apps. Once installed, most work without root. <a href="get.html#root">Here's what needs it.</a></p></section>
 
 <section class="question"><h2>Can I put Spotify, YouTube Music or WhatsApp on it?</h2>
-<p>Once your phone accepts outside apps, yes. The setup program can put WhatsApp and Signal on it, straight from their makers. Spotify doesn't offer its app as a file, so the program tells you what to look for and checks the file before it installs it. They were made for touch screens, so some things need the mouse pointer, and messages can come late. For YouTube Music there's an app of my own that works with the keys. Without Premium it stops when you close the phone.</p></section>
+<p>Once your phone accepts outside apps, yes. The setup program can put WhatsApp and Signal on it, straight from their makers. Spotify doesn't offer its app as a file, so the program tells you what to look for and checks the file before it installs it. They were made for touch screens, so some things need the mouse pointer, and messages can come late. For YouTube Music there's an app of my own that works with the keys. Without Premium it stops when you close the phone.</p>
+<p>I built Flip Noir for myself. I listen to offline music in Musicolet and use regular SMS and MMS, so that's what I made it for. If something doesn't work or you'd like a feature, tell me on GitHub once the source is public. It's open source, so you can also add it yourself.</p></section>
 
-<section class="question"><h2>Isn't Gem just another AI thing?</h2>
-<p>It's there so that the phone doesn't need a browser. You ask, and you get a few sentences. If you don't want it, don't add a key. Without one it doesn't answer.</p></section>
+<section class="question"><h2>Isn't Gem just another AI thing? Why have that on a dumb phone?</h2>
+<p>Browsing the web on such a small screen is a pretty poor experience, so Gem is the best middle ground. You ask, and you get a few sentences. It's also optional. If you don't want it, don't add a key, and it won't answer.</p></section>
 
 <section class="question" id="privacy"><h2>What leaves my phone?</h2>
 <p>Nothing comes to me. There is no Flip Noir server and no Flip Noir account. The apps ask these services directly. Weather, calendars and backups also do it in the background:</p>
 <dl class="facts">
-<div><dt>weather</dt><dd>Open-Meteo gets the place you want the weather for.</dd></div>
-<div><dt>maps</dt><dd>OpenStreetMap's server gets what you search for. OpenFreeMap gets the part of the map you look at. Directions come from OSRM, which gets the start and the end. If you add a TomTom key for traffic, TomTom gets them instead.</dd></div>
-<div><dt>Gem</dt><dd>Google gets your questions, under your own key, and your rough location if you allow it. With a free key Google may use what you ask to improve its products, so don't ask anything private. If you add web search, Tavily gets the searches. If you ask for a score, the answer comes from ESPN.</dd></div>
+<div><dt>weather</dt><dd><a href="https://open-meteo.com/">Open-Meteo</a> gets the place you want the weather for.</dd></div>
+<div><dt>maps</dt><dd><a href="https://www.openstreetmap.org/">OpenStreetMap</a>'s server gets what you search for. <a href="https://openfreemap.org/">OpenFreeMap</a> gets the part of the map you look at. Directions come from <a href="https://project-osrm.org/">OSRM</a>, which gets the start and the end. If you add a <a href="https://www.tomtom.com/">TomTom</a> key for traffic, TomTom gets them instead.</dd></div>
+<div><dt>Gem</dt><dd>Google gets your questions, under your own key, and your rough location if you allow it. With a free key Google may use what you ask to improve its products, so don't ask anything private. If you add web search, <a href="https://www.tavily.com/">Tavily</a> gets the searches. If you ask for a score, the answer comes from <a href="https://www.espn.com/">ESPN</a>.</dd></div>
 <div><dt>calendar</dt><dd>Google, or whoever hosts the calendar link you added.</dd></div>
 <div><dt>rides</dt><dd>Tremp gets the texts that you send it.</dd></div>
 <div><dt>backup</dt><dd>Your own Google Drive, if you sign in. The backup is locked with your passphrase before it leaves the phone.</dd></div>
@@ -70,9 +71,9 @@
 <p>No. No cookies, no statistics, and nothing loaded from another site. It's hosted by GitHub, which can see that somebody opened a page, like any web host.</p></section>
 
 <section class="question"><h2>Do emergency calls work?</h2>
-<p>I only tried a made-up number on an emulator. I don't know if a real emergency call would get through. If you depend on this phone for that, keep your old phone app.</p></section>
+<p>They should. All automated tests pass, calls to a made-up emergency number went out on an emulator, and I see no reason why they wouldn't work. I haven't made a real one, though. If you depend on this phone for that, keep your old phone app.</p></section>
 
-<section class="question"><h2>Why will Windows warn me about the program?</h2>
+<section class="question"><h2>Why does Windows warn me about the program?</h2>
 <p>Windows warns about any program that few people have downloaded and that isn't signed. Signing needs a certificate, and that costs money every year. It says "Windows protected your PC". If you got the program from the official page, choose More info, then Run anyway.</p>
 <p>If Smart App Control is on, Windows 11 blocks it completely. Then you run it from the source instead.</p></section>
 
@@ -80,7 +81,7 @@
 <p>The program says when there's a new version and opens the page to download it. It doesn't install anything by itself. An update installs over the old apps, so nothing on the phone is lost.</p></section>
 
 <section class="question"><h2>Which languages does it have?</h2>
-<p>Only English so far.</p></section>
+<p>Only English so far. Want to help translate it? You can contribute on GitHub once the source is public.</p></section>
 
 <section class="question"><h2>What does it cost?</h2>
 <p>Nothing. I made it for my own phone, and I'm not selling anything.</p></section>
