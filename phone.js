@@ -1,11 +1,11 @@
 // The TCL Flip 2 in the program: pictures of the 3D model (film/program.py) around the phone's real screens, which were recorded from the
 // running system (docs/specs/desktop-screens.md). It is a picture: keys light up and are pressed by the page, not by hand.
-import {BODY} from "./body.js?v=0455bbfe75";
-import {corners, prepareFold} from "./fold.js?v=0455bbfe75";
-import {CLOCK, clockTexts, paintClock} from "./clock.js?v=0455bbfe75";
-import {SCREENS} from "./screens.js?v=0455bbfe75";
+import {BODY} from "./body.js?v=74f240f6e9";
+import {corners, prepareFold} from "./fold.js?v=74f240f6e9";
+import {CLOCK, clockTexts, paintClock} from "./clock.js?v=74f240f6e9";
+import {SCREENS} from "./screens.js?v=74f240f6e9";
 
-const here = (file) => new URL(file + "?v=0455bbfe75", import.meta.url).href;
+const here = (file) => new URL(file + "?v=74f240f6e9", import.meta.url).href;
 const OUTER = SCREENS.outerSize;
 const FOLD_TIME = 900;
 const MEET = [60, 120]; // how long the picture at rest and the drawn phone overlap, at the start and at the end
@@ -21,6 +21,7 @@ function el(tag, cls, text) {
 
 const RING = new Set(["up", "down", "left", "right"]);
 const ROOM = 12; // free space above and below what has to be seen
+const LID = 30; // how much of the lid shows below its screen when only the lid is shown
 const EDGE = 5; // a lit key shines a little past its edge
 
 /** The light of a key: a piece of the picture with all keys lit, over the same piece of the dark one, and a ring that says "this one". */
@@ -146,15 +147,15 @@ function glide(from, speed, goal) {
 // pixels unless that would leave much of the room empty; with two and more to a pixel the difference cannot be seen.
 // The website also puts this function into its pages, for the picture that is there before this script (site/build.py):
 // it may use nothing from outside.
-function resting(fit, [width, height], [from, to], moved) {
+function resting(fit, [width, height], [from, to], moved, part) {
   const room = [fit.clientWidth, fit.clientHeight];
   if (!(room[0] > 0 && room[1] > 0)) return null;
   const screenDots = window.devicePixelRatio || 1;
   const dots = screenDots * (fit.currentCSSZoom || 1); // the computer's pixels to one of the page's
   const all = Math.min(room[0] / width, room[1] / height) * dots;
-  const most = all >= 1 ? all : Math.min(room[0] / width, room[1] / (to - from)) * dots;
+  const most = all >= 1 && !part ? all : Math.min(room[0] / width, room[1] / (to - from)) * dots;
   const whole = Math.floor(most);
-  const sharp = all >= 1 ? whole / all >= (whole === 1 ? 0.7 : 0.85) : whole / screenDots >= 0.75;
+  const sharp = all >= 1 && !part ? whole / all >= (whole === 1 ? 0.7 : 0.85) : whole / screenDots >= 0.75;
   const size = sharp ? whole : most;
   const scale = size / dots;
   const seen = room[1] / scale;
@@ -167,7 +168,8 @@ function resting(fit, [width, height], [from, to], moved) {
   return {x: even((room[0] - width * scale) / 2), y: even(-top * scale), scale, sharp, size, dots, top, seen, height};
 }
 
-export function createPhone() {
+/** near: of the open phone only the lid with its screen matters, for a low place such as the top of a small window. */
+export function createPhone({near = false} = {}) {
   const fit = el("div", "phone-fit");
   fit.setAttribute("role", "img");
   const phone = el("div", "phone");
@@ -268,12 +270,13 @@ export function createPhone() {
   /** The part that has to be seen, from top to bottom: the screen, the upper keys and those that are talked about. */
   function needed(shut) {
     if (shut) return [0, BODY.closed.size[1]];
+    if (near) return [0, BODY.open.screen[1] + BODY.open.screen[3] + LID];
     const last = Math.max(...["end", ...wanted].map((id) => BODY.keys[id][3]));
     return [BODY.open.screen[1] - ROOM, last + ROOM];
   }
 
   function spot(shut) {
-    return resting(fit, shut ? BODY.closed.size : BODY.open.size, needed(shut), moved);
+    return resting(fit, shut ? BODY.closed.size : BODY.open.size, needed(shut), moved, near && !shut); // near: the part, even where all of it would fit
   }
 
   /** Where the phone reaches past the window it fades out. */

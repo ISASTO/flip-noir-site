@@ -23,6 +23,6 @@ document.getElementById("menu-close").addEventListener("click", (event) => {
 addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menu.classList.contains("shown")) show(false);
 });
-matchMedia("(max-width: 760px)").addEventListener("change", (event) => {
+matchMedia("(max-width: 760px), (max-width: 960px) and (max-height: 480px)").addEventListener("change", (event) => {
   if (!event.matches && menu.classList.contains("shown")) show(false);
 });

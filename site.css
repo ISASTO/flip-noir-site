@@ -165,43 +165,126 @@ pre { max-width: 100%; margin: 0 0 14px; padding: 14px 16px; overflow-x: auto; b
   .page { font-size: 17px; }
 }
 
-@media (max-width: 760px) {
-  body { font-size: 17px; }
+/* Between two pages only what is different fades. */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .softkeys { view-transition-name: keys; }
+  .wordmark { view-transition-name: wordmark; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 180ms; }
+}
+
+/* A finger has no pointer: nothing stays lit after a touch, but what is pressed answers at once. */
+@media (hover: none) {
+  * { -webkit-tap-highlight-color: transparent; }
+  .soft:hover, .page:not(.current):hover, .topic:not(.current):hover, .more:hover { background: none; }
+  .soft-centre:hover { color: #fff; }
+  .soft:active, .page:active, .topic:active { background: #fff !important; color: #000 !important; transition: none; }
+  .phone-fit { touch-action: pan-y pinch-zoom; }
+}
+
+@media (max-width: 760px), (max-width: 960px) and (max-height: 480px) {  /* the second one is a phone on its side */
+  :root { --side: max(20px, env(safe-area-inset-left)); --phone: 0px; }
+  html { scroll-padding: calc(var(--phone) + 16px) 0 calc(var(--keys) + 24px); }
   .site { display: block; }
-  .side { position: static; height: auto; padding: 16px 20px 0; overflow: visible; }
-  .wordmark { margin: 0; gap: 12px; }
-  .main { padding: 28px 20px 40px; }
+  .side { position: static; height: auto; padding: calc(16px + env(safe-area-inset-top)) var(--side) 0; overflow: visible; }
+  .wordmark { margin: 0; gap: 12px; min-height: 44px; width: fit-content; }
+  .main { padding: 20px var(--side) 40px; }
+  h1 { font-size: clamp(32px, 9.4vw, 48px); margin-bottom: 14px; }
+  .lead { font-size: 18px; margin-bottom: 14px; }
+  .block { margin-top: 44px; }
+
   .soft.wide { display: none; }
-  .soft.menu-open { display: inline-block; }
-  .softkeys { padding: 0 8px env(safe-area-inset-bottom); }
-  .soft-centre { font-size: 16px; padding: 8px 18px; }
+  .soft.menu-open { display: inline-flex; }
+  .softkeys { padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left)); }
+  .soft { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 76px; }
+  .soft-centre { font-size: 16px; min-height: 44px; padding: 8px 20px; }
   /* The menu is the phone's list of all apps: the whole screen, one name under the other. */
   .side .pages { display: none; }
-  .side .pages:target, .side .pages.shown { display: flex; position: fixed; z-index: 8; inset: 0; padding: 24px 12px calc(var(--keys) + 12px); background: #000; overflow: auto; }
-  .page { padding: 12px; font-size: 24px; gap: 16px; }
-  .soft.menu-close { display: block; position: absolute; left: 8px; bottom: calc(10px + env(safe-area-inset-bottom)); }
-  .with-phone { display: block; }
-  .wall { gap: 8px; }
+  .side .pages:target, .side .pages.shown {
+    display: flex; position: fixed; z-index: 8; inset: 0; padding: calc(20px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) calc(var(--keys) + 12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); background: #000; overflow: auto; overscroll-behavior: contain;
+    animation: menu-comes 160ms ease-out;
+  }
+  .page { flex: none; padding: 13px 12px; font-size: 24px; gap: 16px; }
+  .soft.menu-close { display: inline-flex; position: fixed; left: max(4px, env(safe-area-inset-left)); bottom: calc(6px + env(safe-area-inset-bottom)); }
+
+  /* Rows to swipe. The next one always shows at the edge, so that it is clear there is more. */
+  .apps-list, .wall {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; justify-content: start; margin-inline: calc(-1 * var(--side)); padding: 4px var(--side); max-width: none;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-width: none;
+  }
+  .apps-list::-webkit-scrollbar, .wall::-webkit-scrollbar, .topics::-webkit-scrollbar { display: none; }
+  .apps-list > *, .wall > * { scroll-snap-align: start; }
+  .apps-list { grid-auto-columns: 242px; gap: 22px; margin-top: 14px; }
+  .app p { max-width: none; }
+  .wall { grid-auto-columns: calc((100vw - var(--side) - 24px) / 2.6); gap: 12px; margin-block: 14px 18px; }
+
+  .with-phone { display: flex; flex-direction: column; gap: 0; }
+  .with-phone > div:first-child { display: contents; }
+  .index .part { order: 2; min-height: 0; padding: 28px 0; }
+  .index .part:first-child { order: 0; min-height: 0; padding: 0; }
+  .index .part .text { font-size: 18px; }
   .more { left: auto; right: 1.5vw; margin: 0; background: none; } /* beside the phone, not on it */
-  /* The phone comes right after the first lines, the other parts below it. */
-  .index .with-phone { display: flex; flex-direction: column; gap: 0; }
-  .index .with-phone > div:first-child { display: contents; }
-  .index .part { order: 2; }
-  .index .part:first-child { order: 0; }
-  .index .stage { order: 1; position: relative; height: 74vh; height: 74svh; margin: 8px 0 24px; }
-  .index .with-phone .shot { display: block; margin-top: 24px; }
-  .index .with-phone .outers { display: flex; margin: 24px 3px 0; }
-  .index .part, .index .part:first-child { min-height: 0; padding: 36px 0; }
-  .index .part:first-child { padding-top: 0; }
-  .learn .with-phone { display: flex; flex-direction: column; gap: 0; }
-  .learn .with-phone > div:first-child { display: contents; }
-  .learn #lessons { order: 2; }
-  .learn .stage { order: 1; z-index: 2; height: 46vh; height: 46svh; margin: 0 -20px 16px; background: #000; border-bottom: 1px solid var(--line); }
+  .stage { order: 1; }
+  .facts, .facts > div { display: block; }
+
+  .learn .stage { z-index: 2; height: 46vh; height: 46svh; margin: 0 calc(-1 * var(--side)); background: #000; }
   .learn .stage .phone-fit { inset: 0; }
-  .apps-list { gap: 44px; }
-  .facts { display: block; }
-  .facts > div { display: block; }
-  .block { margin-top: 44px; }
+  .learn #lessons { order: 2; }
+  .player { display: flex; flex-direction: column; }
+  .player .topics { order: -1; display: flex; position: relative; gap: 4px; max-width: none; margin: 0 calc(-1 * var(--side)) 18px; padding: 10px var(--side); border-bottom: 1px solid var(--line); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .topic { flex: none; min-height: 44px; padding: 5px 14px 5px 10px; font-size: 16px; white-space: nowrap; }
+  .player .kicker { margin-bottom: 4px; }
+  .room { display: none; }
+  .line { padding: 9px 0; }
+}
+@keyframes menu-comes { from { opacity: 0; } }
+
+/* A low window has no room for the phone above the text: every part of the start page keeps its own picture. */
+@media (max-width: 760px) and (max-height: 519px), (max-width: 960px) and (max-height: 480px) {
+  .index .stage { position: relative; height: 74vh; height: 74svh; margin: 8px 0 24px; }
+  .index .with-phone .shot { display: block; margin: 24px auto 0; }
+  .index .with-phone .outers { display: flex; margin: 24px 3px 0; }
+}
+/* The living phone stays at the top, and shows what the text below it is about. */
+@media (max-width: 760px) and (min-height: 520px) {
+  .index { --phone: 56vh; }
+  html:has(.index) { --phone: 56vh; } /* html too: it decides where a jump inside the page ends. On its own: an older browser leaves out a whole rule */
+  @supports (height: 1svh) { .index { --phone: 56svh; } html:has(.index) { --phone: 56svh; } }
+  .index .stage { z-index: 2; height: var(--phone); margin: 8px calc(-1 * var(--side)) 0; background: #000; }
+  .index .stage .phone-fit { inset: 10px 0 0; }
+  .index .part:first-child .text { margin-bottom: 0; }
+  .index .stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: 28px; background: linear-gradient(#000, transparent); pointer-events: none; }
+  .index .part { min-height: calc(100vh - var(--phone) - var(--keys)); min-height: calc(100svh - var(--phone) - var(--keys)); display: block; padding: 32px 0 40px; }
+  .index .part:last-of-type { min-height: calc(100vh - var(--phone) - var(--keys)); min-height: calc(100lvh - var(--phone) - var(--keys)); padding-bottom: 0; }
+  .index .main { padding-bottom: 0; }
+}
+/* Without scripts nothing lives at the top: again a picture for every part. (Older browsers do not know this question, so nobody else may depend on it.) */
+@media (max-width: 760px) and (min-height: 520px) and (scripting: none) {
+  .index .stage { position: relative; z-index: auto; height: 74vh; height: 74svh; margin: 8px 0 24px; }
+  .index .stage::after { content: none; }
+  .stage noscript { display: none; } /* one picture of the phone is enough here */
+  .index .part, .index .part:last-of-type { min-height: 0; padding: 28px 0; }
+  .index .with-phone .shot { display: block; margin: 24px auto 0; }
+  .index .with-phone .outers { display: flex; margin: 24px 3px 0; }
+}
+@media (max-width: 760px), (max-width: 960px) and (max-height: 480px) {  /* the second one is a phone on its side */
+  .learn { --phone: 46vh; }
+  html:has(.learn) { --phone: 46vh; }
+  @supports (height: 1svh) { .learn { --phone: 46svh; } html:has(.learn) { --phone: 46svh; } }
+}
+
+/* On its side: the phone stands beside the lesson, the wall and the apps keep the size they have upright. */
+@media (max-width: 960px) and (max-height: 480px) {
+  .wall { grid-auto-columns: 133px; }
+  .learn .with-phone { display: grid; grid-template-columns: minmax(0, 1fr) 36vw; column-gap: 20px; align-content: start; }
+  .learn .with-phone > div:first-child { display: block; grid-column: 1; }
+  .learn .stage { grid-column: 2; grid-row: 1; height: calc(100vh - var(--keys)); height: calc(100svh - var(--keys)); margin: -20px 0 0; }
+  .learn { --phone: 0px; }
+  html:has(.learn) { --phone: 0px; }
+}
+@media (max-width: 350px) {
+  .soft { min-width: 0; padding-inline: 10px; }
+  .soft-centre { font-size: 15px; padding-inline: 14px; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

@@ -1,14 +1,16 @@
 // The phone on the start page and the learn page. Everything on this site can be read without scripts.
-import {createPhone, prepareFold} from "./phone.js?v=0455bbfe75";
-import {CLOCK} from "./clock.js?v=0455bbfe75";
-import {INSIDE, PICTURES} from "./pictures.js?v=0455bbfe75";
-import {SCREENS} from "./screens.js?v=0455bbfe75";
+import {createPhone, prepareFold} from "./phone.js?v=74f240f6e9";
+import {CLOCK} from "./clock.js?v=74f240f6e9";
+import {INSIDE, PICTURES} from "./pictures.js?v=74f240f6e9";
+import {SCREENS} from "./screens.js?v=74f240f6e9";
 
 Object.assign(SCREENS.names, PICTURES);
 Object.assign(CLOCK.inside, INSIDE); // the times inside the site's own pictures
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
-const small = matchMedia("(max-width: 760px)");
+// A small window has the phone at its top while the text goes by below; in a low one each part has its own picture (site.css).
+const small = matchMedia("(max-width: 760px), (max-width: 960px) and (max-height: 480px)");
+const low = matchMedia("(max-width: 760px) and (max-height: 519px), (max-width: 960px) and (max-height: 480px)");
 
 function el(tag, cls, ...inside) {
   const node = document.createElement(tag);
@@ -44,7 +46,7 @@ function startPage(stage) {
   const scrolled = () => more.classList.toggle("away", scrollY > 60);
   addEventListener("scroll", scrolled, {passive: true});
   scrolled();
-  const phone = createPhone();
+  const phone = createPhone({near: small.matches});
   takeOver(stage, phone);
   const parts = [...document.querySelectorAll("[data-show]")];
   let run = null;
@@ -65,15 +67,29 @@ function startPage(stage) {
     turn();
   });
 
+  /** In a small window the phone is below the first lines: it opens only when it can be seen. */
+  const inSight = () => new Promise((done) => {
+    const look = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.9) return;
+      look.disconnect();
+      done();
+    }, {threshold: 0.9, rootMargin: "0px 0px -60px"}); // without the keys at the bottom
+    look.observe(stage);
+  });
+
   async function play(part) {
     const mine = run = {};
     const names = part.dataset.show.split(" ");
     for (const [i, name] of names.entries()) {
+      if (i === 1 && small.matches && part === parts[0]) {
+        await inSight();
+        await sleep(700);
+      }
       if (run !== mine) return;
       last[name.startsWith("outer") ? "outer" : "inner"] = name;
       await phone.show(name, part.dataset.about, Number(part.dataset.fold) || undefined);
       if (quiet.matches) return;
-      if (i < names.length - 1) await sleep(Number(part.dataset.hold) || 2600);
+      if (i < names.length - 1 && !(small.matches && part === parts[0])) await sleep(Number(part.dataset.hold) || 2600);
       await seen();
     }
   }
@@ -85,12 +101,14 @@ function startPage(stage) {
     play(part);
   };
   go(parts[0]);
-  if (!small.matches) prepareFold();
+  if (!low.matches) prepareFold();
+  // What is read is in the middle of the window, or in the middle of what the phone and the keys leave of a small one.
   const watch = new IntersectionObserver((entries) => {
-    if (small.matches) return; // there each part has its own picture
-    for (const entry of entries) if (entry.isIntersecting) go(entry.target);
-  }, {rootMargin: "-48% 0px -48% 0px"});
+    if (low.matches) return; // there each part has its own picture
+    for (const entry of entries) if (entry.isIntersecting && !(small.matches && entry.target === parts[0] && !current)) go(entry.target);
+  }, {rootMargin: small.matches ? "-70% 0px -26% 0px" : "-48% 0px -48% 0px"});
   for (const part of parts) watch.observe(part);
+  small.addEventListener("change", () => location.reload()); // a tablet turned round: the other layout is built from the start
 }
 
 // ---- learn: the lessons of the computer program, played by the same phone
@@ -188,6 +206,7 @@ function learnPage(stage, text) {
   }));
   list.setAttribute("aria-label", "topics");
   const player = el("div", "player", count, el("div", "lesson", ...rooms, shown), list);
+  if (small.matches) player.prepend(list); // read in the order in which it is seen
   const action = document.getElementById("action");
 
   function choose(next, quietly) {
@@ -204,8 +223,12 @@ function learnPage(stage, text) {
       if (i === index) button.setAttribute("aria-current", "true");
       else button.removeAttribute("aria-current");
     });
+    // In a small window the topics are one row to swipe: the current one stays in sight.
+    const chosen = list.children[index];
+    list.scrollTo({left: chosen.offsetLeft - (list.clientWidth - chosen.offsetWidth) / 2, behavior: quiet.matches || quietly ? "auto" : "smooth"});
     phone.need([...new Set(SCREENS.lessons[topic.id].flatMap((l) => l.moves.flatMap((m) => m.light || (m.press ? [m.press] : []))))]);
     if (!quietly) history.replaceState(null, "", "#" + topic.id);
+    if (!quietly && small.matches) player.scrollIntoView({block: "start", behavior: quiet.matches ? "auto" : "smooth"}); // a new topic starts at its first line
     play(0);
   }
   action.addEventListener("click", (event) => {
