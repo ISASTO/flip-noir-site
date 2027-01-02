@@ -1,8 +1,8 @@
 // The phone on the start page and the learn page. Everything on this site can be read without scripts.
-import {createPhone, prepareFold} from "./phone.js?v=5972b5105c";
-import {CLOCK} from "./clock.js?v=5972b5105c";
-import {INSIDE, PICTURES} from "./pictures.js?v=5972b5105c";
-import {SCREENS} from "./screens.js?v=5972b5105c";
+import {createPhone, prepareFold} from "./phone.js?v=c0ceebbd60";
+import {CLOCK} from "./clock.js?v=c0ceebbd60";
+import {INSIDE, PICTURES} from "./pictures.js?v=c0ceebbd60";
+import {SCREENS} from "./screens.js?v=c0ceebbd60";
 
 Object.assign(SCREENS.names, PICTURES);
 Object.assign(CLOCK.inside, INSIDE); // the times inside the site's own pictures
